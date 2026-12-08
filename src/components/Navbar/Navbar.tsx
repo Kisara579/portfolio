@@ -1,4 +1,13 @@
 import { useEffect, useState } from "react";
+import { FiGithub, FiMenu, FiX } from "react-icons/fi";
+
+const navItems = [
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Skills", id: "skills" },
+  { label: "Projects", id: "projects" },
+  { label: "Contact", id: "contact" },
+];
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -6,12 +15,20 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const sections = ["home", "about", "skills", "projects", "contact"];
-
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      const scrollPos = window.scrollY + 100;
-      for (const id of sections) {
+
+      // Highlight Contact when scrolled to the bottom of the page
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActive("contact");
+        return;
+      }
+
+      const scrollPos = window.scrollY + 120;
+      for (const { id } of navItems) {
         const element = document.getElementById(id);
         if (!element) continue;
         if (
@@ -23,28 +40,32 @@ function Navbar() {
       }
     };
 
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = [
-    { label: "./home", id: "home" },
-    { label: "./about", id: "about" },
-    { label: "./arsenal", id: "skills" },
-    { label: "./operations", id: "projects" },
-    { label: "./contact", id: "contact" },
-  ];
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   return (
-    <nav className="w-full fixed top-4 left-0 z-50">
+    <header className="w-full fixed top-0 left-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
       {/* Mobile menu overlay */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-50 sm:hidden bg-black/50 backdrop-blur-sm"
+          className="fixed inset-0 z-40 sm:hidden bg-minimal-text/10 backdrop-blur-sm pointer-events-auto"
           onClick={() => setMenuOpen(false)}
         >
           <div
-            className="absolute top-16 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-sm rounded-xl bg-cyber-bg/95 backdrop-blur-md border border-cyber-green/20 p-3 shadow-xl shadow-black/60"
+            className="mt-20 mx-auto w-[calc(100%-32px)] max-w-sm rounded-2xl bg-white border border-minimal-border p-2 shadow-nav"
             onClick={(e) => e.stopPropagation()}
           >
             {navItems.map(({ label, id }) => (
@@ -52,13 +73,13 @@ function Navbar() {
                 key={id}
                 href={`#${id}`}
                 onClick={() => setMenuOpen(false)}
-                className={`block px-4 py-3 rounded-lg font-mono text-sm transition-all duration-300 ${
+                className={`block px-4 py-3 rounded-xl text-sm transition-colors duration-200 ${
                   active === id
-                    ? "bg-cyber-green/10 text-cyber-green text-glow"
-                    : "text-cyber-text hover:bg-cyber-green/5 hover:text-cyber-green"
+                    ? "bg-minimal-accent-light text-minimal-accent font-medium"
+                    : "text-minimal-text-secondary hover:bg-minimal-accent-light/60 hover:text-minimal-text"
                 }`}
               >
-                <span className="text-cyber-green/50 mr-1">&gt;</span> {label}
+                {label}
               </a>
             ))}
           </div>
@@ -66,67 +87,67 @@ function Navbar() {
       )}
 
       {/* Main navbar */}
-      <div
-        className={`max-w-5xl mx-auto w-[calc(100%-24px)] sm:w-[calc(100%-48px)] overflow-hidden px-6 py-3 flex justify-between items-center rounded-xl transition-all duration-500 ${
+      <nav
+        aria-label="Primary navigation"
+        className={`relative z-50 max-w-4xl mx-auto px-5 py-2.5 flex justify-between items-center rounded-full transition-all duration-300 pointer-events-auto ${
           scrolled
-            ? "bg-cyber-bg/90 backdrop-blur-md border border-cyber-green/20 shadow-lg shadow-cyber-green/5"
-            : "bg-cyber-bg/50 backdrop-blur-sm border border-cyber-green/10"
+            ? "bg-white/85 backdrop-blur-md border border-minimal-border shadow-nav"
+            : "bg-transparent border border-transparent"
         }`}
       >
         {/* Logo */}
         <a
           href="#home"
           onClick={() => setMenuOpen(false)}
-          className="font-mono text-sm sm:text-base text-cyber-green hover:text-cyber-green/80 transition-colors duration-300 group"
+          className="text-base font-semibold text-minimal-text tracking-tight hover:opacity-80 transition-opacity duration-200"
         >
-          <span className="text-cyber-green/50">root@</span>
-          <span className="text-cyber-green font-bold">kisara</span>
-          <span className="text-cyber-green/50">:~$</span>
-          <span className="inline-block w-2 h-4 bg-cyber-green/80 ml-1 animate-pulse-green align-middle" />
+          kisara<span className="text-minimal-accent">.</span>
         </a>
 
         {/* Mobile menu button */}
         <button
-          className="sm:hidden text-cyber-green text-xl px-3 py-2 rounded-lg hover:bg-cyber-green/10 transition-all duration-300 font-mono"
+          type="button"
+          className="sm:hidden text-minimal-text p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
           onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
         >
-          {menuOpen ? "[✕]" : "[☰]"}
+          {menuOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
         </button>
 
         {/* Desktop nav */}
         <div className="hidden sm:flex items-center gap-1">
-          <ul className="flex gap-1">
+          <ul className="flex items-center gap-1">
             {navItems.map(({ label, id }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className={`px-3 py-2 rounded-lg font-mono text-xs transition-all duration-300 relative group ${
+                  className={`px-3.5 py-1.5 rounded-full text-sm transition-colors duration-200 ${
                     active === id
-                      ? "text-cyber-green bg-cyber-green/10"
-                      : "text-cyber-text/70 hover:text-cyber-green hover:bg-cyber-green/5"
+                      ? "text-minimal-accent bg-minimal-accent-light font-medium"
+                      : "text-minimal-text-secondary hover:text-minimal-text hover:bg-minimal-accent-light/50"
                   }`}
                 >
                   {label}
-                  {active === id && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-[2px] bg-cyber-green/60 rounded-full shadow-[0_0_8px_rgba(0,255,65,0.4)]" />
-                  )}
                 </a>
               </li>
             ))}
           </ul>
 
-          {/* Status indicator */}
-          <div className="ml-4 pl-4 border-l border-cyber-green/15 flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-green opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-cyber-green" />
-            </span>
-            <span className="text-cyber-green/60 text-[10px] font-mono uppercase tracking-widest">Secure</span>
-          </div>
+          <span className="h-4 w-px bg-minimal-border mx-2" aria-hidden="true" />
+
+          <a
+            href="https://github.com/kisara579"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="p-2 rounded-full text-minimal-text-secondary hover:text-minimal-accent hover:bg-minimal-accent-light/60 transition-colors duration-200"
+          >
+            <FiGithub className="w-4 h-4" />
+          </a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
 

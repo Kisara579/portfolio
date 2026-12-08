@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useScrollAnimation(threshold = 0.1, triggerOnce = true) {
+export function useScrollAnimation(threshold = 0.05, triggerOnce = true) {
   const elementRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -19,7 +19,7 @@ export function useScrollAnimation(threshold = 0.1, triggerOnce = true) {
           setIsVisible(false);
         }
       },
-      { threshold },
+      { threshold, rootMargin: "0px 0px -24px 0px" },
     );
 
     observer.observe(element);

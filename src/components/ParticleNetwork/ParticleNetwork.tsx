@@ -20,7 +20,7 @@ const ParticleNetwork = () => {
 
     let animationId: number;
     let particles: Particle[] = [];
-    let mouse = { x: -1000, y: -1000 };
+    const mouse = { x: -1000, y: -1000 };
     const particleCount = 60;
     const connectionDistance = 150;
     const mouseRadius = 200;
