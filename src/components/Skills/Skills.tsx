@@ -1,91 +1,147 @@
+import type { ReactNode } from "react";
+import {
+  FiActivity,
+  FiCode,
+  FiShield,
+} from "react-icons/fi";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
+import SectionHeader from "../SectionHeader";
+
+type SkillCategory = {
+  title: string;
+  tag: string;
+  icon: ReactNode;
+  skills: string[];
+  tools: string[];
+  wide?: boolean;
+};
+
+const skillCategories: SkillCategory[] = [
+  {
+    title: "Cybersecurity & DevSecOps",
+    tag: "Security",
+    icon: <FiShield className="w-4 h-4" />,
+    skills: [
+      "Web security & OWASP Top 10",
+      "Secure code review (Semgrep, OSV)",
+      "Authentication & access control",
+      "Vulnerability analysis & threat modeling",
+    ],
+    tools: ["Semgrep", "OSV", "OWASP Top 10", "Kali Linux"],
+  },
+  {
+    title: "Machine Learning",
+    tag: "AI / ML",
+    icon: <FiActivity className="w-4 h-4" />,
+    skills: [
+      "Classification models (XGBoost, Scikit-learn)",
+      "Healthcare prediction systems",
+      "Feature engineering & model evaluation",
+    ],
+    tools: ["XGBoost", "Scikit-learn", "Pandas"],
+  },
+  {
+    title: "Full-Stack Engineering",
+    tag: "Engineering",
+    icon: <FiCode className="w-4 h-4" />,
+    skills: [
+      "Next.js, React, TypeScript",
+      "PostgreSQL, Prisma, Redis",
+      "Python for ML & backend",
+      "Docker, CI/CD pipelines",
+    ],
+    tools: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Docker", "Python"],
+    wide: true,
+  },
+];
 
 function Skills() {
   const { elementRef, isVisible } = useScrollAnimation();
-  const cardClass =
-    "p-6 text-left rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 " +
-    "transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-lg hover:shadow-cyan-500/10";
+
   return (
     <section
       id="skills"
-      className="w-full py-24 bg-gradient-to-b from-[#050816] via-black to-[#050816] scroll-mt-20"
+      className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-minimal-tint/70 py-16 sm:py-24"
     >
-      {/* Section Heading */}
-      <div
-        ref={elementRef}
-        className={`max-w-5xl mx-auto px-6 text-center mb-12 fade-in ${
-          isVisible ? "visible" : ""
-        }`}
-      >
-        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.40)]">
-          Skills & Learning Focus
-        </h2>
-        <div className="mx-auto mt-4 h-[2px] w-24 bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent" />
-        <p className="text-gray-400 mt-4">
-          Areas I’m actively learning and exploring as I build my cybersecurity
-          and computer science foundation.
-        </p>
-      </div>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div
+          ref={elementRef}
+          className={`fade-in ${isVisible ? "visible" : ""}`}
+        >
+          <SectionHeader
+            index="02"
+            label="Expertise"
+            title="Areas of focus & stack"
+            description="Disciplines and technologies I'm actively building with as I deepen my cybersecurity and software engineering foundation."
+          />
 
-      {/* Skills Grid */}
-      <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 gap-8">
-        <div className={cardClass}>
-          <h3 className="text-xl font-semibold text-white mb-3">
-            Cybersecurity & System Security
-          </h3>
-          <ul className="list-disc list-inside space-y-2 text-slate-200/90">
-            <li>Understanding basic web security fundamentals</li>
-            <li>Basic awareness of OWASP Top 10 vulnerabilities</li>
-            <li>Basic understanding of authentication and access control</li>
-            <li>Developing security-aware thinking in web applications</li>
-          </ul>
-        </div>
-        <div className={cardClass}>
-          <h3 className="text-xl font-semibold text-white mb-3">
-            Computer Science Foundations
-          </h3>
-          <ul className="list-disc list-inside space-y-2 text-slate-200/90">
-            <li>Programming fundamentals</li>
-            <li>Data structures</li>
-            <li>Basic networking concepts</li>
-            <li>Operating system basics</li>
-          </ul>
-        </div>
-        <div className={cardClass}>
-          <h3 className="text-xl font-semibold text-white mb-3">
-            Machine Learning & AI (Project-Based)
-          </h3>
-          <ul className="list-disc list-inside space-y-2 text-slate-200/90">
-            <li>Developing ML models for healthcare prediction systems</li>
-            <li>Working with classification algorithms</li>
-            <li>
-              Model evaluation using accuracy, precision, recall, and F1-score
-            </li>
-            <li>Data preprocessing and feature selection for ML pipelines</li>
-          </ul>
-        </div>
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 gap-5 stagger-children ${
+              isVisible ? "visible" : ""
+            }`}
+          >
+            {skillCategories.map((category) => (
+              <div
+                key={category.title}
+                className={`p-6 rounded-2xl bg-white border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex flex-col ${
+                  category.wide ? "sm:col-span-2" : ""
+                }`}
+              >
+                {/* Card top */}
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center">
+                    {category.icon}
+                  </div>
+                  <span className="text-[11px] font-mono text-minimal-text-muted uppercase tracking-wider">
+                    {category.tag}
+                  </span>
+                </div>
 
-        <div className={cardClass}>
-          <h3 className="text-xl font-semibold text-white mb-3">
-            Programming & Application Development
-          </h3>
-          <ul className="list-disc list-inside space-y-2 text-slate-200/90">
-            <li>Python for machine learning and backend logic</li>
-            <li>JavaScript & React for frontend development</li>
-            <li>Flutter for mobile application development</li>
-            <li>HTML, CSS, Tailwind for responsive UI design</li>
-          </ul>
-        </div>
-        <div className={cardClass}>
-          <h3 className="text-xl font-semibold text-white mb-3">
-            Tools & Development Workflow
-          </h3>
-          <ul className="list-disc list-inside space-y-2 text-slate-200/90">
-            <li>Git & GitHub version control</li>
-            <li>VS Code development environment</li>
-            <li>Linux command line basics</li>
-            <li>API integration and debugging practices</li>
-          </ul>
+                <h3 className="text-base font-semibold text-minimal-text mb-3.5">
+                  {category.title}
+                </h3>
+
+                <ul
+                  className={`mb-5 flex-grow stagger-children ${
+                    isVisible ? "visible" : ""
+                  } ${
+                    category.wide
+                      ? "grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5"
+                      : "space-y-2.5"
+                  }`}
+                >
+                  {category.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="flex items-start gap-2.5 text-sm text-minimal-text-secondary leading-relaxed"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-minimal-accent/60 mt-2 shrink-0"
+                      />
+                      <span>{skill}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Key tools */}
+                <div
+                  className={`pt-4 border-t border-minimal-border/70 flex flex-wrap gap-1.5 stagger-children ${
+                    isVisible ? "visible" : ""
+                  }`}
+                >
+                  {category.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="text-xs px-2.5 py-0.5 rounded-full bg-minimal-accent-light text-minimal-accent-ink border border-minimal-accent-soft/60"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

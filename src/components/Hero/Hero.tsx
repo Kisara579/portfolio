@@ -1,53 +1,125 @@
-import UserImage from "../../assets/profile.webp";
+import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import UserImage from "../../assets/hero-portrait.jpg";
 
-const Hero = () => {
+const quickLinks = [
+  {
+    href: "https://github.com/kisara579",
+    icon: <FiGithub aria-hidden="true" className="h-4 w-4" />,
+    label: "GitHub",
+  },
+  {
+    href: "https://www.linkedin.com/in/kisara-beddawala-809980330",
+    icon: <FiLinkedin aria-hidden="true" className="h-4 w-4" />,
+    label: "LinkedIn",
+  },
+  {
+    href: "mailto:kisarabeddawala@gmail.com",
+    icon: <FiMail aria-hidden="true" className="h-4 w-4" />,
+    label: "Email",
+  },
+];
+
+function Hero() {
   return (
-    <>
-      <div
-        id="home"
-        className="relative flex flex-col justify-center  items-center min-h-screen bg-gradient-to-b from-[#050816] via-black to-[#050816] text-white px-6 pt-24 "
-      >
-        <div className="absolute top-1/4 w-[300px] sm:w-[500px]  h-[300px] sm:h-[500px]  bg-cyan-500/10 rounded-full blur-3xl -z-10"></div>
-        <div className="mb-8">
-          <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden neon-ring flex items-center justify-center">
-            <img
-              src={UserImage}
-              alt="User illustration"
-              className="w-full h-full object-cover object-[40%_top] opacity-80"
-            />
-          </div>
-        </div>
-        <div className="w-full  max-w-2xl  text-center ">
-          <div className="text-4xl sm:text-5xl font-mono font-bold tracking-tight">
-            <div className="text-lg sm:text-md text-slate-300 mb-2">
-              Hi, I’m
-            </div>
-            <span className="text-cyan-400 text-glow"> Kisara Beddawala</span>
-          </div>
-          <div className="text-md sm:text-lg mt-3 font-semibold">
-            A computer science undergraduate
-          </div>
-          <div className="text-sm sm:text-md mt-2">
-            Passionate about cybersecurity, ethical hacking.
-          </div>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+    <section
+      id="home"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-10 pt-28 sm:px-8 sm:pt-32"
+    >
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="hero-copy lg:col-span-7">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-minimal-accent-ink">
+            00 <span className="px-2 text-minimal-border">/</span> Computer Science
+            Undergraduate
+          </p>
+
+          <h1 className="mt-6 font-display text-[3.4rem] font-semibold leading-[0.9] tracking-[-0.065em] text-minimal-text sm:text-7xl lg:text-[5.6rem]">
+            <span className="hero-title-line">Kisara</span>
+            <span className="hero-title-line">Beddawala</span>
+          </h1>
+
+          <p className="mt-7 max-w-2xl font-display text-xl leading-snug tracking-[-0.025em] text-minimal-text sm:text-2xl">
+            Engineering software. Exploring security. Building intelligent solutions.
+          </p>
+
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-minimal-text-secondary sm:text-lg">
+            I&apos;m a Computer Science undergraduate at the University of Kelaniya,
+            interested in building practical software, exploring cybersecurity and
+            applying intelligent technologies to real-world problems.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#projects"
-              className="px-6 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-cyan-400 to-purple-400 hover:scale-105 transition-transform duration-300 neon-btn"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-minimal-accent px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:bg-minimal-accent-dark motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-card"
             >
-              Explore My Work
+              Explore my work
+              <FiArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              />
             </a>
             <a
-              href="#View-Resume"
-              className="px-6 py-3 rounded-full border-2 border-cyan-400/60 text-cyan-300 hover:bg-cyan-400 hover:text-black transition-all duration-300"
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
             >
-              View Resume
+              Contact me
+            </a>
+            <a
+              href="/Kisara_Beddawala_CV.pdf"
+              download="Kisara_Beddawala_CV.pdf"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
+            >
+              <FiDownload aria-hidden="true" className="h-4 w-4" />
+              Download CV
             </a>
           </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {quickLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                className="inline-flex items-center gap-2 text-sm text-minimal-text-secondary transition-colors hover:text-minimal-accent-ink"
+              >
+                {link.icon}
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
+
+        <figure className="hero-portrait relative mx-auto w-full max-w-md lg:col-span-5 lg:ml-auto lg:max-w-[460px]">
+          <span
+            aria-hidden="true"
+            className="hero-accent-mark absolute -right-2 top-7 z-10 h-16 w-1 bg-minimal-accent sm:-right-3 sm:h-20"
+          />
+          <div className="hero-photo-frame relative aspect-[4/5] overflow-hidden border border-minimal-border bg-minimal-tint">
+            <img
+              src={UserImage}
+              alt="Kisara Beddawala"
+              className="h-full w-full object-cover object-center"
+              fetchPriority="high"
+            />
+          </div>
+          <figcaption className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-minimal-text-muted">
+            {/* <span>Portrait</span>
+            <span>Sri Lanka</span> */}
+          </figcaption>
+        </figure>
       </div>
-    </>
+
+      <a
+        href="#about"
+        aria-label="Scroll to About section"
+        className="mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-minimal-text-muted transition-colors hover:text-minimal-accent-ink lg:absolute lg:bottom-7 lg:left-1/2 lg:-translate-x-1/2"
+      >
+        <span className="h-px w-8 bg-minimal-accent" aria-hidden="true" />
+        Scroll to explore
+      </a>
+    </section>
   );
-};
+}
 
 export default Hero;

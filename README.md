@@ -12,9 +12,13 @@ A modern, responsive portfolio website built with React, TypeScript, and Tailwin
 - **Interactive Sections**:
   - Hero section with introduction
   - About section with personal information
-  - Skills showcase
-  - Projects gallery
-  - Contact form
+  - Technical expertise
+  - Projects gallery and dedicated case studies
+  - Research, experience, achievements, and contact sections
+- **Case study routes**:
+  - `/projects/secure-review-ai`
+  - `/projects/birth-cohort-study`
+  - `/projects/tcp-udp-chat`
 
 ## 🛠️ Built With
 
@@ -28,7 +32,7 @@ A modern, responsive portfolio website built with React, TypeScript, and Tailwin
 
 Before you begin, ensure you have the following installed:
 
-- [Node.js](https://nodejs.org/) (version 14 or higher)
+- [Node.js](https://nodejs.org/) (version 20.19+ or 22.12+)
 - npm (comes with Node.js) or [yarn](https://yarnpkg.com/)
 
 ## 🔧 Installation
@@ -36,7 +40,7 @@ Before you begin, ensure you have the following installed:
 1. Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Kisara579/portfolio.git
 cd portfolio
 ```
 
@@ -93,11 +97,16 @@ portfolio/
 │   ├── assets/        # Images, fonts, and other assets
 │   ├── components/    # React components
 │   │   ├── About/     # About section component
+│   │   ├── Certifications/
 │   │   ├── Contact/   # Contact section component
+│   │   ├── Experience/
 │   │   ├── Hero/      # Hero section component
 │   │   ├── Navbar/    # Navigation bar component
 │   │   ├── Projects/  # Projects section components
+│   │   ├── Research/
+│   │   ├── Volunteering/
 │   │   └── Skills/    # Skills section component
+│   ├── data/          # Project content
 │   ├── App.tsx        # Main application component
 │   ├── main.tsx       # Application entry point
 │   └── index.css      # Global styles (Tailwind imports)
@@ -116,8 +125,9 @@ portfolio/
 1. **Hero Section**: Edit `src/components/Hero/Hero.tsx`
 2. **About Section**: Edit `src/components/About/About.tsx`
 3. **Skills**: Edit `src/components/Skills/Skills.tsx`
-4. **Projects**: Edit `src/components/Projects/Projects.tsx` and `ProjectCard.tsx`
-5. **Contact Information**: Edit `src/components/Contact/Contact.tsx`
+4. **Projects**: Edit `src/data/projects.ts` and the components in `src/components/Projects/`
+5. **Experience and volunteering**: Edit components under `src/components/Experience/` and `src/components/Volunteering/`
+6. **Contact Information**: Edit `src/components/Contact/Contact.tsx`
 
 ### Styling
 
@@ -131,6 +141,10 @@ portfolio/
 
 1. Build the project: `npm run build`
 2. Drag and drop the `dist/` folder to [Netlify](https://app.netlify.com/)
+
+The project detail pages use client-side routes. Configure static hosts to serve
+`index.html` for `/projects/*` requests if the host does not provide SPA fallback
+rewrites automatically.
 
 ### Deploy to Vercel
 
@@ -172,16 +186,10 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 👤 Author
 
-**Your Name**
+**Kisara Beddawala**
 
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your Name](https://linkedin.com/in/yourprofile)
-- Email: your.email@example.com
+- GitHub: [@Kisara579](https://github.com/Kisara579)
+- LinkedIn: [Kisara Beddawala](https://www.linkedin.com/in/kisara-beddawala-809980330)
+- Email: [kisarabeddawala@gmail.com](mailto:kisarabeddawala@gmail.com)
 
-## ⭐ Show your support
 
-Give a ⭐️ if you like this project!
-
----
-
-Made with ❤️ using React and TypeScript
