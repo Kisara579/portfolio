@@ -11,22 +11,29 @@ function Research() {
       className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-minimal-bg py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div ref={elementRef} className={`fade-in ${isVisible ? "visible" : ""}`}>
+        <div
+          ref={elementRef}
+          className={`fade-in ${isVisible ? "visible" : ""}`}
+        >
           <SectionHeader
             index="04"
             label="Research & Achievements"
             title="Research with practical impact"
-            description="Research on low birth weight and preterm delivery, with conference recognition."
+            description="Research exploring practical questions and sharing findings through academic presentations."
           />
 
-          <div className={`space-y-8 stagger-children ${isVisible ? "visible" : ""}`}>
+          <div
+            className={`space-y-8 stagger-children ${isVisible ? "visible" : ""}`}
+          >
             <article className="grid gap-8 border-y border-minimal-border py-8 md:grid-cols-12 md:gap-12">
               <div className="md:col-span-8">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-accent-ink">
-                  ICATC 2026 <span className="px-2 text-minimal-border">/</span> Paper 211
+                  ICATC 2026 <span className="px-2 text-minimal-border">/</span>{" "}
+                  Paper 211
                 </p>
                 <h3 className="mt-4 max-w-3xl font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-                  Feature Reduction for Machine Learning Classification of Low Birth Weight
+                  Feature Reduction for Machine Learning Classification of Low
+                  Birth Weight
                 </h3>
                 <p className="mt-4 max-w-2xl leading-relaxed text-minimal-text-secondary">
                   Research on applying feature reduction to machine-learning
@@ -43,8 +50,8 @@ function Research() {
                     Related study
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-minimal-text-secondary">
-                    Birth cohort research also includes preterm delivery prediction,
-                    data analysis and model evaluation.
+                    Birth cohort research also includes preterm delivery
+                    prediction, data analysis and model evaluation.
                   </p>
                 </div>
                 <a
@@ -61,7 +68,8 @@ function Research() {
             <article className="border-b border-minimal-border pb-8">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-accent-ink">
-                  FCTSRS 2026 <span className="px-2 text-minimal-border">/</span>
+                  FCTSRS 2026{" "}
+                  <span className="px-2 text-minimal-border">/</span>
                   Session 05
                 </p>
               </div>
@@ -75,10 +83,12 @@ function Research() {
                   </span>
                   <h3 className="max-w-4xl font-display text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
                     <span className="block">
-                      Optimizing Machine Learning Pipelines for Imbalanced Clinical Data
+                      Optimizing Machine Learning Pipelines for Imbalanced
+                      Clinical Data
                     </span>
                     <span className="mt-1.5 block text-base font-normal leading-relaxed text-minimal-text-secondary sm:text-lg">
-                      A Feature Reduction Approach to Low-Birth-Weight Prediction
+                      A Feature Reduction Approach to Low-Birth-Weight
+                      Prediction
                     </span>
                   </h3>
                 </li>
@@ -88,11 +98,12 @@ function Research() {
                   </span>
                   <h3 className="max-w-4xl font-display text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
                     <span className="block">
-                      Optimizing Machine Learning Pipelines for Preterm Delivery Prediction
+                      Optimizing Machine Learning Pipelines for Preterm Delivery
+                      Prediction
                     </span>
                     <span className="mt-1.5 block text-base font-normal leading-relaxed text-minimal-text-secondary sm:text-lg">
-                      A Comparative Study of Multiple Classifiers with Clinically Prioritized
-                      Metrics
+                      A Comparative Study of Multiple Classifiers with
+                      Clinically Prioritized Metrics
                     </span>
                   </h3>
                 </li>

@@ -30,6 +30,17 @@ const skillCategories: SkillCategory[] = [
     tools: ["Semgrep", "OSV", "OWASP Top 10", "Kali Linux"],
   },
   {
+    title: "Machine Learning",
+    tag: "AI / ML",
+    icon: <FiActivity className="w-4 h-4" />,
+    skills: [
+      "Classification models (XGBoost, Scikit-learn)",
+      "Healthcare prediction systems",
+      "Feature engineering & model evaluation",
+    ],
+    tools: ["XGBoost", "Scikit-learn", "Pandas"],
+  },
+  {
     title: "Full-Stack Engineering",
     tag: "Engineering",
     icon: <FiCode className="w-4 h-4" />,
@@ -41,17 +52,6 @@ const skillCategories: SkillCategory[] = [
     ],
     tools: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Docker", "Python"],
     wide: true,
-  },
-  {
-    title: "Machine Learning",
-    tag: "AI / ML",
-    icon: <FiActivity className="w-4 h-4" />,
-    skills: [
-      "Classification models (XGBoost, Scikit-learn)",
-      "Healthcare prediction systems",
-      "Feature engineering & model evaluation",
-    ],
-    tools: ["XGBoost", "Scikit-learn", "Pandas"],
   },
 ];
 

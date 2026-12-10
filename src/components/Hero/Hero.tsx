@@ -104,8 +104,8 @@ function Hero() {
             />
           </div>
           <figcaption className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-minimal-text-muted">
-            <span>Portrait</span>
-            <span>Sri Lanka</span>
+            {/* <span>Portrait</span>
+            <span>Sri Lanka</span> */}
           </figcaption>
         </figure>
       </div>

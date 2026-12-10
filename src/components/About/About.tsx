@@ -6,7 +6,7 @@ const profileHighlights = [
   { label: "Academic period", value: "2024–present · Expected graduation 2028" },
   { label: "Internship", value: "Software Engineer Intern @ FCT Technologies", dot: true },
   { label: "Pathway", value: "Cybersecurity" },
-  { label: "Research", value: "ICATC 2026 Paper · Best Presenter FCTSRS 2026" },
+  // { label: "Research", value: "ICATC 2026 Paper · Best Presenter FCTSRS 2026" },
 ];
 
 function About() {
