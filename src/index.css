@@ -174,27 +174,6 @@ textarea:focus-visible {
 .stagger-children.visible > *:nth-child(7) { transition-delay: 0.34s; opacity: 1; transform: translateY(0); }
 .stagger-children.visible > *:nth-child(8) { transition-delay: 0.39s; opacity: 1; transform: translateY(0); }
 
-.nav-link {
-  position: relative;
-}
-
-.nav-link::after {
-  position: absolute;
-  right: 0.6rem;
-  bottom: 0.25rem;
-  left: 0.6rem;
-  height: 1px;
-  background: #F06432;
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-link[aria-current="location"]::after {
-  transform: scaleX(1);
-}
-
 .mobile-nav-link {
   position: relative;
 }
