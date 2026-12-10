@@ -1,5 +1,8 @@
 import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
-import UserImage from "../../assets/hero-portrait.jpg";
+import UserImage from "../../assets/Kisara Beddawala.jpeg";
+import UserImage480 from "../../assets/hero-portrait-480.jpg";
+import UserImage768 from "../../assets/hero-portrait-768.jpg";
+import UserImage960 from "../../assets/hero-portrait-960.jpg";
 
 const quickLinks = [
   {
@@ -23,7 +26,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-10 pt-28 sm:px-8 sm:pt-32"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:pb-20"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="hero-copy lg:col-span-7">
@@ -90,16 +93,21 @@ function Hero() {
           </div>
         </div>
 
-        <figure className="hero-portrait relative mx-auto w-full max-w-md lg:col-span-5 lg:ml-auto lg:max-w-[460px]">
+        <figure className="hero-portrait relative mx-auto w-full max-w-[340px] sm:max-w-[400px] md:max-w-[440px] lg:col-span-5 lg:ml-auto lg:max-w-[460px]">
           <span
             aria-hidden="true"
             className="hero-accent-mark absolute -right-2 top-7 z-10 h-16 w-1 bg-minimal-accent sm:-right-3 sm:h-20"
           />
-          <div className="hero-photo-frame relative aspect-[4/5] overflow-hidden border border-minimal-border bg-minimal-tint">
+          <div className="hero-photo-frame relative aspect-[4/5] w-full overflow-hidden border border-minimal-border bg-minimal-tint">
             <img
               src={UserImage}
+              srcSet={`${UserImage480} 480w, ${UserImage768} 768w, ${UserImage960} 960w, ${UserImage} 1856w`}
+              sizes="(min-width: 1024px) 460px, (min-width: 768px) 440px, (min-width: 640px) 400px, min(340px, calc(100vw - 2.5rem))"
+              width={1856}
+              height={2304}
               alt="Kisara Beddawala"
-              className="h-full w-full object-cover object-center"
+              className="block h-full w-full object-cover object-[50%_20%]"
+              decoding="async"
               fetchPriority="high"
             />
           </div>
