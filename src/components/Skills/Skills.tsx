@@ -1,65 +1,57 @@
+import type { ReactNode } from "react";
+import {
+  FiActivity,
+  FiCode,
+  FiShield,
+} from "react-icons/fi";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
+import SectionHeader from "../SectionHeader";
 
-const skillCategories = [
+type SkillCategory = {
+  title: string;
+  tag: string;
+  icon: ReactNode;
+  skills: string[];
+  tools: string[];
+  wide?: boolean;
+};
+
+const skillCategories: SkillCategory[] = [
   {
-    title: "Cybersecurity & System Security",
-    tag: "OFFENSIVE",
-    tagColor: "text-cyber-red",
-    icon: "🛡️",
+    title: "Cybersecurity & DevSecOps",
+    tag: "Security",
+    icon: <FiShield className="w-4 h-4" />,
     skills: [
-      "Understanding basic web security fundamentals",
-      "Basic awareness of OWASP Top 10 vulnerabilities",
-      "Basic understanding of authentication and access control",
-      "Developing security-aware thinking in web applications",
+      "Web security & OWASP Top 10",
+      "Secure code review (Semgrep, OSV)",
+      "Authentication & access control",
+      "Vulnerability analysis & threat modeling",
     ],
+    tools: ["Semgrep", "OSV", "OWASP Top 10", "Kali Linux"],
   },
   {
-    title: "Computer Science Foundations",
-    tag: "CORE",
-    tagColor: "text-cyber-green",
-    icon: "💻",
+    title: "Machine Learning",
+    tag: "AI / ML",
+    icon: <FiActivity className="w-4 h-4" />,
     skills: [
-      "Programming fundamentals",
-      "Data structures",
-      "Basic networking concepts",
-      "Operating system basics",
+      "Classification models (XGBoost, Scikit-learn)",
+      "Healthcare prediction systems",
+      "Feature engineering & model evaluation",
     ],
+    tools: ["XGBoost", "Scikit-learn", "Pandas"],
   },
   {
-    title: "Machine Learning & AI",
-    tag: "RESEARCH",
-    tagColor: "text-cyber-amber",
-    icon: "🧠",
+    title: "Full-Stack Engineering",
+    tag: "Engineering",
+    icon: <FiCode className="w-4 h-4" />,
     skills: [
-      "Developing ML models for healthcare prediction systems",
-      "Working with classification algorithms",
-      "Model evaluation using accuracy, precision, recall, and F1-score",
-      "Data preprocessing and feature selection for ML pipelines",
+      "Next.js, React, TypeScript",
+      "PostgreSQL, Prisma, Redis",
+      "Python for ML & backend",
+      "Docker, CI/CD pipelines",
     ],
-  },
-  {
-    title: "Programming & App Development",
-    tag: "BUILD",
-    tagColor: "text-cyber-green",
-    icon: "⚡",
-    skills: [
-      "Python for machine learning and backend logic",
-      "JavaScript & React for frontend development",
-      "Flutter for mobile application development",
-      "HTML, CSS, Tailwind for responsive UI design",
-    ],
-  },
-  {
-    title: "Tools & Development Workflow",
-    tag: "TOOLS",
-    tagColor: "text-cyber-green",
-    icon: "🔧",
-    skills: [
-      "Git & GitHub version control",
-      "VS Code development environment",
-      "Linux command line basics",
-      "API integration and debugging practices",
-    ],
+    tools: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Docker", "Python"],
+    wide: true,
   },
 ];
 
@@ -69,59 +61,88 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="w-full py-24 scroll-mt-20 relative"
+      className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-minimal-tint/70 py-16 sm:py-24"
     >
-      {/* Section Heading */}
-      <div
-        ref={elementRef}
-        className={`max-w-5xl mx-auto px-6 text-center mb-14 fade-in ${isVisible ? "visible" : ""}`}
-      >
-        <div className="text-sm font-mono text-cyber-green/40 mb-3">
-          <span className="text-cyber-green/60">&gt;</span> cat /etc/arsenal
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-heading font-bold text-cyber-green text-glow">
-          Arsenal
-        </h2>
-        <div className="mx-auto mt-4 h-[1px] w-32 bg-gradient-to-r from-transparent via-cyber-green/50 to-transparent" />
-        <p className="text-cyber-text/60 mt-4 font-mono text-sm">
-          Areas I'm actively learning and exploring as I build my cybersecurity foundation.
-        </p>
-      </div>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div
+          ref={elementRef}
+          className={`fade-in ${isVisible ? "visible" : ""}`}
+        >
+          <SectionHeader
+            index="02"
+            label="Expertise"
+            title="Areas of focus & stack"
+            description="Disciplines and technologies I'm actively building with as I deepen my cybersecurity and software engineering foundation."
+          />
 
-      {/* Skills Grid */}
-      <div className={`max-w-5xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 gap-6 stagger-children ${isVisible ? "visible" : ""}`}>
-        {skillCategories.map((category) => (
           <div
-            key={category.title}
-            className="terminal-window scanlines group"
+            className={`grid grid-cols-1 sm:grid-cols-2 gap-5 stagger-children ${
+              isVisible ? "visible" : ""
+            }`}
           >
-            <div className="terminal-header">
-              <div className="terminal-dot bg-cyber-red" />
-              <div className="terminal-dot bg-cyber-amber" />
-              <div className="terminal-dot bg-cyber-green" />
-              <span className="text-[10px] font-mono text-cyber-green/40 ml-2 truncate">
-                {category.title.toLowerCase().replace(/[\s&]/g, '_')}.sh
-              </span>
-              <span className={`ml-auto text-[9px] font-mono font-bold tracking-widest ${category.tagColor}`}>
-                [{category.tag}]
-              </span>
-            </div>
-            <div className="terminal-body relative z-10">
-              <h3 className="text-lg font-heading font-semibold text-cyber-bright mb-4 flex items-center gap-2">
-                <span>{category.icon}</span>
-                {category.title}
-              </h3>
-              <ul className="space-y-2.5 font-mono text-sm">
-                {category.skills.map((skill) => (
-                  <li key={skill} className="flex gap-2 text-cyber-text/80 group-hover:text-cyber-text transition-colors duration-300">
-                    <span className="text-cyber-green/60 shrink-0">→</span>
-                    <span>{skill}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {skillCategories.map((category) => (
+              <div
+                key={category.title}
+                className={`p-6 rounded-2xl bg-white border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex flex-col ${
+                  category.wide ? "sm:col-span-2" : ""
+                }`}
+              >
+                {/* Card top */}
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center">
+                    {category.icon}
+                  </div>
+                  <span className="text-[11px] font-mono text-minimal-text-muted uppercase tracking-wider">
+                    {category.tag}
+                  </span>
+                </div>
+
+                <h3 className="text-base font-semibold text-minimal-text mb-3.5">
+                  {category.title}
+                </h3>
+
+                <ul
+                  className={`mb-5 flex-grow stagger-children ${
+                    isVisible ? "visible" : ""
+                  } ${
+                    category.wide
+                      ? "grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5"
+                      : "space-y-2.5"
+                  }`}
+                >
+                  {category.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="flex items-start gap-2.5 text-sm text-minimal-text-secondary leading-relaxed"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-minimal-accent/60 mt-2 shrink-0"
+                      />
+                      <span>{skill}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Key tools */}
+                <div
+                  className={`pt-4 border-t border-minimal-border/70 flex flex-wrap gap-1.5 stagger-children ${
+                    isVisible ? "visible" : ""
+                  }`}
+                >
+                  {category.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="text-xs px-2.5 py-0.5 rounded-full bg-minimal-accent-light text-minimal-accent-ink border border-minimal-accent-soft/60"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );

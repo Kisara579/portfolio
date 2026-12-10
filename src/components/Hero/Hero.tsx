@@ -1,136 +1,125 @@
-import { useState, useEffect } from "react";
-import UserImage from "../../assets/profile.jpg";
+import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import UserImage from "../../assets/hero-portrait.jpg";
 
-const roles = [
-  "Ethical Hacker",
-  "Penetration Tester",
-  "Bug Hunter",
-  "Security Researcher",
-  "Code Breaker",
+const quickLinks = [
+  {
+    href: "https://github.com/kisara579",
+    icon: <FiGithub aria-hidden="true" className="h-4 w-4" />,
+    label: "GitHub",
+  },
+  {
+    href: "https://www.linkedin.com/in/kisara-beddawala-809980330",
+    icon: <FiLinkedin aria-hidden="true" className="h-4 w-4" />,
+    label: "LinkedIn",
+  },
+  {
+    href: "mailto:kisarabeddawala@gmail.com",
+    icon: <FiMail aria-hidden="true" className="h-4 w-4" />,
+    label: "Email",
+  },
 ];
 
-const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [charIndex, setCharIndex] = useState(0);
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && charIndex < currentRole.length) {
-      timeout = setTimeout(() => {
-        setDisplayText(currentRole.slice(0, charIndex + 1));
-        setCharIndex(charIndex + 1);
-      }, 80);
-    } else if (!isDeleting && charIndex === currentRole.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 2000);
-    } else if (isDeleting && charIndex > 0) {
-      timeout = setTimeout(() => {
-        setDisplayText(currentRole.slice(0, charIndex - 1));
-        setCharIndex(charIndex - 1);
-      }, 40);
-    } else if (isDeleting && charIndex === 0) {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, roleIndex]);
-
+function Hero() {
   return (
-    <div
+    <section
       id="home"
-      className="relative flex flex-col justify-center items-center min-h-screen text-white px-6 pt-24"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-10 pt-28 sm:px-8 sm:pt-32"
     >
-      {/* Radial glow behind profile */}
-      <div className="absolute top-1/4 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] bg-cyber-green/5 rounded-full blur-[100px] -z-10" />
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="hero-copy lg:col-span-7">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-minimal-accent-ink">
+            00 <span className="px-2 text-minimal-border">/</span> Computer Science
+            Undergraduate
+          </p>
 
-      {/* Hex profile image */}
-      <div className="mb-10 fade-in visible">
-        <div className="hex-frame-border w-48 h-48 sm:w-56 sm:h-56 animate-float">
-          <div className="hex-frame w-full h-full overflow-hidden">
+          <h1 className="mt-6 font-display text-[3.4rem] font-semibold leading-[0.9] tracking-[-0.065em] text-minimal-text sm:text-7xl lg:text-[5.6rem]">
+            <span className="hero-title-line">Kisara</span>
+            <span className="hero-title-line">Beddawala</span>
+          </h1>
+
+          <p className="mt-7 max-w-2xl font-display text-xl leading-snug tracking-[-0.025em] text-minimal-text sm:text-2xl">
+            Engineering software. Exploring security. Building intelligent solutions.
+          </p>
+
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-minimal-text-secondary sm:text-lg">
+            I&apos;m a Computer Science undergraduate at the University of Kelaniya,
+            interested in building practical software, exploring cybersecurity and
+            applying intelligent technologies to real-world problems.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href="#projects"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-minimal-accent px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:bg-minimal-accent-dark motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-card"
+            >
+              Explore my work
+              <FiArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
+            >
+              Contact me
+            </a>
+            <a
+              href="/Kisara_Beddawala_CV.pdf"
+              download="Kisara_Beddawala_CV.pdf"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
+            >
+              <FiDownload aria-hidden="true" className="h-4 w-4" />
+              Download CV
+            </a>
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {quickLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                className="inline-flex items-center gap-2 text-sm text-minimal-text-secondary transition-colors hover:text-minimal-accent-ink"
+              >
+                {link.icon}
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <figure className="hero-portrait relative mx-auto w-full max-w-md lg:col-span-5 lg:ml-auto lg:max-w-[460px]">
+          <span
+            aria-hidden="true"
+            className="hero-accent-mark absolute -right-2 top-7 z-10 h-16 w-1 bg-minimal-accent sm:-right-3 sm:h-20"
+          />
+          <div className="hero-photo-frame relative aspect-[4/5] overflow-hidden border border-minimal-border bg-minimal-tint">
             <img
               src={UserImage}
               alt="Kisara Beddawala"
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover object-center"
+              fetchPriority="high"
             />
           </div>
-        </div>
+          <figcaption className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-minimal-text-muted">
+            {/* <span>Portrait</span>
+            <span>Sri Lanka</span> */}
+          </figcaption>
+        </figure>
       </div>
 
-      {/* Content */}
-      <div className="w-full max-w-2xl text-center">
-        {/* Terminal prompt */}
-        <div className="text-sm font-mono text-cyber-green/50 mb-3 fade-in visible" style={{ animationDelay: '0.2s' }}>
-          <span className="text-cyber-green/70">&gt;</span> initiating_session...
-          <span className="text-cyber-green"> [OK]</span>
-        </div>
-
-        {/* Greeting */}
-        <div className="text-base sm:text-lg text-cyber-text mb-2 font-mono fade-in visible" style={{ animationDelay: '0.3s' }}>
-          $ whoami
-        </div>
-
-        {/* Name with glitch */}
-        <h1
-          className="text-4xl sm:text-6xl font-heading font-bold tracking-tight text-cyber-green text-glow glitch mb-4"
-          data-text="Kisara Beddawala"
-        >
-          Kisara Beddawala
-        </h1>
-
-        {/* Typewriter role */}
-        <div className="text-lg sm:text-xl font-mono text-cyber-bright/90 mt-4 h-8">
-          <span className="text-cyber-green/60">&gt; </span>
-          <span className="text-cyber-amber">{displayText}</span>
-          <span className="inline-block w-2.5 h-5 bg-cyber-green ml-0.5 align-middle animate-pulse-green" />
-        </div>
-
-        {/* Subtitle */}
-        <div className="text-sm font-mono text-cyber-text/60 mt-3">
-          CS Undergraduate · Cybersecurity Enthusiast · Building Safer Systems
-        </div>
-
-        {/* CTA Buttons */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#projects" className="cyber-btn-filled rounded-lg">
-            [ ./explore-work ]
-          </a>
-          <a href="#contact" className="cyber-btn rounded-lg">
-            [ cat resume.pdf ]
-          </a>
-        </div>
-      </div>
-
-      {/* Floating status card */}
-      <div className="hidden lg:block absolute top-32 right-8 xl:right-16">
-        <div className="terminal-window w-56">
-          <div className="terminal-header">
-            <div className="terminal-dot bg-cyber-red" />
-            <div className="terminal-dot bg-cyber-amber" />
-            <div className="terminal-dot bg-cyber-green" />
-            <span className="text-[10px] font-mono text-cyber-green/50 ml-2">status.sh</span>
-          </div>
-          <div className="terminal-body text-[11px] font-mono space-y-1.5">
-            <p className="text-cyber-green/80"><span className="text-cyber-green/40">$</span> STATUS: <span className="text-cyber-green">Online</span></p>
-            <p className="text-cyber-green/80"><span className="text-cyber-green/40">$</span> UPTIME: <span className="text-cyber-amber">99.9%</span></p>
-            <p className="text-cyber-green/80"><span className="text-cyber-green/40">$</span> THREATS: <span className="text-cyber-green">0 detected</span></p>
-            <p className="text-cyber-green/80"><span className="text-cyber-green/40">$</span> SHIELD: <span className="text-cyber-green">Active ■</span></p>
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-        <span className="text-cyber-green/30 text-xs font-mono">scroll_down</span>
-        <div className="w-5 h-8 rounded-full border border-cyber-green/30 flex justify-center pt-1.5">
-          <div className="w-1 h-2 rounded-full bg-cyber-green/60 animate-bounce" />
-        </div>
-      </div>
-    </div>
+      <a
+        href="#about"
+        aria-label="Scroll to About section"
+        className="mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-minimal-text-muted transition-colors hover:text-minimal-accent-ink lg:absolute lg:bottom-7 lg:left-1/2 lg:-translate-x-1/2"
+      >
+        <span className="h-px w-8 bg-minimal-accent" aria-hidden="true" />
+        Scroll to explore
+      </a>
+    </section>
   );
-};
+}
 
 export default Hero;

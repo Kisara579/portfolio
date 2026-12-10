@@ -1,17 +1,41 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { FiDownload, FiGithub, FiMenu, FiX } from "react-icons/fi";
+
+const navItems = [
+  { index: "00", label: "Home", id: "home" },
+  { index: "01", label: "About", id: "about" },
+  { index: "02", label: "Expertise", id: "skills" },
+  { index: "03", label: "Projects", id: "projects" },
+  { index: "04", label: "Research & Achievements", id: "research-achievements" },
+  { index: "05", label: "Certifications", id: "certifications" },
+  { index: "06", label: "Experience", id: "experience" },
+  { index: "07", label: "Volunteering & Leadership", id: "volunteering" },
+  { index: "08", label: "Contact", id: "contact" },
+];
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const sections = ["home", "about", "skills", "projects", "contact"];
-
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      const scrollPos = window.scrollY + 100;
-      for (const id of sections) {
+      if (window.location.pathname !== "/") return;
+
+      // Highlight Contact when scrolled to the bottom of the page
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActive("contact");
+        return;
+      }
+
+      const scrollPos = window.scrollY + 120;
+      for (const { id } of navItems) {
         const element = document.getElementById(id);
         if (!element) continue;
         if (
@@ -23,110 +47,181 @@ function Navbar() {
       }
     };
 
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = [
-    { label: "./home", id: "home" },
-    { label: "./about", id: "about" },
-    { label: "./arsenal", id: "skills" },
-    { label: "./operations", id: "projects" },
-    { label: "./contact", id: "contact" },
-  ];
+  useEffect(() => {
+    if (!menuOpen) return;
+    const menuTrigger = menuTriggerRef.current;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+
+      if (e.key !== "Tab" || !mobileMenuRef.current) return;
+
+      const focusable = Array.from(
+        mobileMenuRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => !element.hasAttribute("disabled"));
+
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => {
+      mobileMenuRef.current?.querySelector<HTMLElement>("[data-menu-first]")?.focus();
+    });
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      window.requestAnimationFrame(() => menuTrigger?.focus());
+    };
+  }, [menuOpen]);
 
   return (
-    <nav className="w-full fixed top-4 left-0 z-50">
+    <header className="w-full fixed top-0 left-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
       {/* Mobile menu overlay */}
-      {menuOpen && (
+      <div
+        className={`mobile-menu-overlay fixed inset-0 z-40 2xl:hidden ${
+          menuOpen ? "is-open" : ""
+        }`}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+        onClick={() => setMenuOpen(false)}
+      >
         <div
-          className="fixed inset-0 z-50 sm:hidden bg-black/50 backdrop-blur-sm"
-          onClick={() => setMenuOpen(false)}
+          ref={mobileMenuRef}
+          role="dialog"
+          aria-modal={menuOpen || undefined}
+          aria-label="Mobile navigation"
+          id="mobile-navigation"
+          className="mobile-menu-panel mt-20 mx-auto w-[calc(100%-32px)] max-w-sm rounded-2xl bg-white border border-minimal-border p-2 shadow-nav"
+          onClick={(e) => e.stopPropagation()}
         >
-          <div
-            className="absolute top-16 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-sm rounded-xl bg-cyber-bg/95 backdrop-blur-md border border-cyber-green/20 p-3 shadow-xl shadow-black/60"
-            onClick={(e) => e.stopPropagation()}
+          {navItems.map(({ index, label, id }, itemIndex) => (
+            <a
+              key={id}
+              href={`/#${id}`}
+              onClick={() => setMenuOpen(false)}
+              data-menu-first={itemIndex === 0 ? "" : undefined}
+              aria-current={active === id ? "location" : undefined}
+              className={`mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-colors duration-200 ${
+                active === id
+                  ? "bg-minimal-accent-light text-minimal-accent-ink font-medium"
+                  : "text-minimal-text-secondary hover:bg-minimal-accent-light/60 hover:text-minimal-text"
+              }`}
+            >
+              <span className="font-mono text-xs tabular-nums">{index}</span>
+              <span>{label}</span>
+            </a>
+          ))}
+          <a
+            href="/Kisara_Beddawala_CV.pdf"
+            download="Kisara_Beddawala_CV.pdf"
+            onClick={() => setMenuOpen(false)}
+            className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-minimal-accent text-minimal-text text-sm font-medium"
           >
-            {navItems.map(({ label, id }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={() => setMenuOpen(false)}
-                className={`block px-4 py-3 rounded-lg font-mono text-sm transition-all duration-300 ${
-                  active === id
-                    ? "bg-cyber-green/10 text-cyber-green text-glow"
-                    : "text-cyber-text hover:bg-cyber-green/5 hover:text-cyber-green"
-                }`}
-              >
-                <span className="text-cyber-green/50 mr-1">&gt;</span> {label}
-              </a>
-            ))}
-          </div>
+            <FiDownload className="w-4 h-4" />
+            Download CV
+          </a>
         </div>
-      )}
+      </div>
 
       {/* Main navbar */}
-      <div
-        className={`max-w-5xl mx-auto w-[calc(100%-24px)] sm:w-[calc(100%-48px)] overflow-hidden px-6 py-3 flex justify-between items-center rounded-xl transition-all duration-500 ${
+      <nav
+        aria-label="Primary navigation"
+        className={`relative z-50 max-w-[1400px] mx-auto px-5 py-2.5 flex justify-between items-center rounded-full transition-all duration-300 pointer-events-auto ${
           scrolled
-            ? "bg-cyber-bg/90 backdrop-blur-md border border-cyber-green/20 shadow-lg shadow-cyber-green/5"
-            : "bg-cyber-bg/50 backdrop-blur-sm border border-cyber-green/10"
+            ? "bg-white/85 backdrop-blur-md border border-minimal-border shadow-nav"
+            : "bg-transparent border border-transparent"
         }`}
       >
         {/* Logo */}
         <a
-          href="#home"
+          href="/#home"
           onClick={() => setMenuOpen(false)}
-          className="font-mono text-sm sm:text-base text-cyber-green hover:text-cyber-green/80 transition-colors duration-300 group"
+          className="font-display text-base font-semibold text-minimal-text tracking-[-0.02em] hover:opacity-80 transition-opacity duration-200"
         >
-          <span className="text-cyber-green/50">root@</span>
-          <span className="text-cyber-green font-bold">kisara</span>
-          <span className="text-cyber-green/50">:~$</span>
-          <span className="inline-block w-2 h-4 bg-cyber-green/80 ml-1 animate-pulse-green align-middle" />
+          kisara<span className="text-minimal-accent-ink">.</span>
         </a>
 
         {/* Mobile menu button */}
         <button
-          className="sm:hidden text-cyber-green text-xl px-3 py-2 rounded-lg hover:bg-cyber-green/10 transition-all duration-300 font-mono"
+          ref={menuTriggerRef}
+          type="button"
+          className="2xl:hidden text-minimal-text p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
           onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
-          {menuOpen ? "[✕]" : "[☰]"}
+          {menuOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
         </button>
 
         {/* Desktop nav */}
-        <div className="hidden sm:flex items-center gap-1">
-          <ul className="flex gap-1">
-            {navItems.map(({ label, id }) => (
+        <div className="hidden 2xl:flex items-center gap-1">
+          <ul className="flex items-center gap-1">
+            {navItems.map(({ index, label, id }) => (
               <li key={id}>
                 <a
-                  href={`#${id}`}
-                  className={`px-3 py-2 rounded-lg font-mono text-xs transition-all duration-300 relative group ${
+                  href={`/#${id}`}
+                  aria-current={active === id ? "location" : undefined}
+                  className={`nav-link inline-flex items-center gap-1 px-2 py-1.5 rounded-full text-xs transition-colors duration-200 ${
                     active === id
-                      ? "text-cyber-green bg-cyber-green/10"
-                      : "text-cyber-text/70 hover:text-cyber-green hover:bg-cyber-green/5"
+                      ? "text-minimal-accent-ink bg-minimal-accent-light font-medium"
+                      : "text-minimal-text-secondary hover:text-minimal-text hover:bg-minimal-accent-light/50"
                   }`}
                 >
-                  {label}
-                  {active === id && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-[2px] bg-cyber-green/60 rounded-full shadow-[0_0_8px_rgba(0,255,65,0.4)]" />
-                  )}
+                  <span className="font-mono text-[9px] tabular-nums">{index}</span>
+                  <span>{label}</span>
                 </a>
               </li>
             ))}
           </ul>
 
-          {/* Status indicator */}
-          <div className="ml-4 pl-4 border-l border-cyber-green/15 flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-green opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-cyber-green" />
-            </span>
-            <span className="text-cyber-green/60 text-[10px] font-mono uppercase tracking-widest">Secure</span>
-          </div>
+          <span className="h-4 w-px bg-minimal-border mx-2" aria-hidden="true" />
+
+          <a
+            href="/Kisara_Beddawala_CV.pdf"
+            download="Kisara_Beddawala_CV.pdf"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 mr-1 rounded-full text-sm font-medium text-minimal-text border border-minimal-border hover:border-minimal-accent-soft hover:bg-minimal-accent-light/60 transition-colors duration-200"
+          >
+            <FiDownload className="w-3.5 h-3.5" />
+            <span>CV</span>
+          </a>
+
+          <a
+            href="https://github.com/kisara579"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="p-2 rounded-full text-minimal-text-secondary hover:text-minimal-accent-ink hover:bg-minimal-accent-light/60 transition-colors duration-200"
+          >
+            <FiGithub className="w-4 h-4" />
+          </a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
 

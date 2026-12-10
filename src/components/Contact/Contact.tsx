@@ -1,134 +1,249 @@
-import { FaLinkedin, FaGithub } from "react-icons/fa";
-import { SiGmail } from "react-icons/si";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FiArrowUpRight, FiCheck, FiCopy, FiMail } from "react-icons/fi";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
+import SectionHeader from "../SectionHeader";
+
+const EMAIL = "kisarabeddawala@gmail.com";
+
+const socialLinks = [
+  {
+    href: "https://github.com/kisara579",
+    icon: <FaGithub className="text-base" />,
+    label: "GitHub",
+    handle: "@kisara579",
+  },
+  {
+    href: "https://www.linkedin.com/in/kisara-beddawala-809980330",
+    icon: <FaLinkedin className="text-base" />,
+    label: "LinkedIn",
+    handle: "Kisara Beddawala",
+  },
+];
 
 function Contact() {
   const { elementRef, isVisible } = useScrollAnimation();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+    );
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setName("");
+    setEmail("");
+    setMessage("");
+  };
 
   return (
     <section
       id="contact"
-      className="w-full py-24 scroll-mt-20 relative"
+      className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-minimal-tint/70 py-16 sm:py-24"
     >
-      <div
-        ref={elementRef}
-        className={`max-w-5xl mx-auto px-6 text-center mb-10 fade-in ${isVisible ? "visible" : ""}`}
-      >
-        <div className="text-sm font-mono text-cyber-green/40 mb-3">
-          <span className="text-cyber-green/60">&gt;</span> ssh connect@kisara --secure
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-heading font-bold text-cyber-green text-glow">
-          Establish Connection
-        </h2>
-        <div className="mx-auto mt-4 h-[1px] w-32 bg-gradient-to-r from-transparent via-cyber-green/50 to-transparent" />
-        <p className="text-cyber-text/60 mt-4 font-mono text-sm">
-          Secure channel open. Reach out for collaboration or opportunities.
-        </p>
-      </div>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div
+          ref={elementRef}
+          className={`fade-in ${isVisible ? "visible" : ""}`}
+        >
+          <SectionHeader
+            index="08"
+            label="Contact"
+            title="Have an interesting problem to solve?"
+            description="Reach out directly or send a quick note about software, security, or research."
+          />
 
-      <div className="max-w-xl mx-auto px-6">
-        {/* Terminal form */}
-        <div className={`terminal-window scanlines fade-in ${isVisible ? "visible" : ""}`}>
-          <div className="terminal-header">
-            <div className="terminal-dot bg-cyber-red" />
-            <div className="terminal-dot bg-cyber-amber" />
-            <div className="terminal-dot bg-cyber-green" />
-            <span className="text-xs font-mono text-cyber-green/50 ml-2">secure_channel.sh — bash</span>
-            <span className="ml-auto text-[9px] font-mono text-cyber-green/60 tracking-wider flex items-center gap-1">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyber-green animate-pulse" />
-              ENCRYPTED
-            </span>
-          </div>
-          <div className="terminal-body relative z-10">
-            {/* Encryption banner */}
-            <div className="mb-6 p-3 rounded-lg bg-cyber-green/5 border border-cyber-green/10 text-center">
-              <span className="text-xs font-mono text-cyber-green/60">
-                🔒 Channel Encrypted — AES-256 · TLS 1.3
-              </span>
+          <div
+            className={`grid grid-cols-1 md:grid-cols-12 gap-6 items-start stagger-children ${
+              isVisible ? "visible" : ""
+            }`}
+          >
+            {/* Direct channels */}
+            <div
+              className={`md:col-span-5 space-y-3 stagger-children ${
+                isVisible ? "visible" : ""
+              }`}
+            >
+              {/* Email card with copy */}
+              <div className="p-4 rounded-2xl bg-white border border-minimal-border shadow-card flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="flex items-center gap-3 min-w-0 group"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center shrink-0">
+                    <FiMail className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-mono text-minimal-text-muted uppercase tracking-wider">
+                      Email
+                    </div>
+                    <div className="text-sm font-medium text-minimal-text group-hover:text-minimal-accent-ink transition-colors truncate">
+                      {EMAIL}
+                    </div>
+                  </div>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  aria-live="polite"
+                  className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-minimal-text-secondary hover:text-minimal-accent-ink hover:bg-minimal-accent-light border border-minimal-border transition-colors duration-200 inline-flex items-center gap-1 shrink-0"
+                >
+                  {copied ? (
+                    <>
+                      <FiCheck className="w-3.5 h-3.5 text-minimal-accent-ink" />
+                      <span className="text-minimal-accent-ink">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <FiCopy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Social links */}
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-2xl bg-white border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex items-center justify-between gap-3 group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center shrink-0">
+                      {social.icon}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-mono text-minimal-text-muted uppercase tracking-wider">
+                        {social.label}
+                      </div>
+                      <div className="text-sm font-medium text-minimal-text group-hover:text-minimal-accent-ink transition-colors truncate">
+                        {social.handle}
+                      </div>
+                    </div>
+                  </div>
+                  <FiArrowUpRight className="w-4 h-4 text-minimal-text-muted group-hover:text-minimal-accent-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" />
+                </a>
+              ))}
+              <p className="px-1 pt-2 text-sm text-minimal-text-muted">
+                Based in Sri Lanka
+              </p>
+
             </div>
 
-            <form className="flex flex-col gap-5">
-              <div>
-                <label className="text-xs font-mono text-cyber-green/50 mb-2 block">
-                  name@target:~$
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter your name..."
-                  className="w-full cyber-input rounded-lg"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-mono text-cyber-green/50 mb-2 block">
-                  email@target:~$
-                </label>
-                <input
-                  type="email"
-                  placeholder="Enter your email..."
-                  className="w-full cyber-input rounded-lg"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-mono text-cyber-green/50 mb-2 block">
-                  message@target:~$
-                </label>
-                <textarea
-                  placeholder="Type your message..."
-                  rows={5}
-                  className="w-full cyber-input rounded-lg resize-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="cyber-btn-filled rounded-lg mt-2 text-center"
-              >
-                [ TRANSMIT → ]
-              </button>
-            </form>
+            {/* Contact form */}
+            <div className="md:col-span-7 p-6 sm:p-7 rounded-2xl bg-white border border-minimal-border shadow-card">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="text-xs font-mono text-minimal-text-muted uppercase tracking-wider mb-2 block"
+                    >
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (submitted) setSubmitted(false);
+                      }}
+                      placeholder="Your name"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-white focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/10 transition-all duration-200"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="text-xs font-mono text-minimal-text-muted uppercase tracking-wider mb-2 block"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (submitted) setSubmitted(false);
+                      }}
+                      placeholder="your@email.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-white focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/10 transition-all duration-200"
+                    />
+                  </div>
+                </div>
 
-            {/* Blinking cursor */}
-            <div className="text-cyber-green/30 text-sm font-mono pt-4">
-              <span className="text-cyber-green/50">root@kisara:~$</span>
-              <span className="blinking-cursor"> </span>
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="text-xs font-mono text-minimal-text-muted uppercase tracking-wider mb-2 block"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    required
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      if (submitted) setSubmitted(false);
+                    }}
+                    placeholder="Tell me about your project or inquiry..."
+                    rows={4}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-white focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/10 transition-all duration-200 resize-none"
+                  />
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <button
+                    type="submit"
+                    className="px-6 py-2.5 rounded-full bg-minimal-accent text-minimal-text text-sm font-medium hover:bg-minimal-accent-dark transition-colors duration-200 self-start"
+                  >
+                    Send Message
+                  </button>
+
+                  {submitted && (
+                    <p role="status" className="text-xs text-minimal-accent-ink flex items-center gap-1.5">
+                      <FiCheck className="w-3.5 h-3.5 shrink-0" />
+                      <span>Mail draft opened for {EMAIL}</span>
+                    </p>
+                  )}
+                </div>
+              </form>
             </div>
           </div>
-        </div>
-
-        {/* Social links */}
-        <div className="flex justify-center gap-4 mt-8">
-          <a
-            href="mailto:kisarabeddawala@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-lg bg-cyber-surface border border-cyber-green/15
-                       hover:border-cyber-green/40 hover:bg-cyber-green/10
-                       hover:shadow-[0_0_15px_rgba(0,255,65,0.15)]
-                       transition-all duration-300 group"
-          >
-            <SiGmail className="text-xl text-cyber-green/60 group-hover:text-cyber-green transition-colors duration-300" />
-          </a>
-          <a
-            href="https://github.com/kisara579"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-lg bg-cyber-surface border border-cyber-green/15
-                       hover:border-cyber-green/40 hover:bg-cyber-green/10
-                       hover:shadow-[0_0_15px_rgba(0,255,65,0.15)]
-                       transition-all duration-300 group"
-          >
-            <FaGithub className="text-xl text-cyber-green/60 group-hover:text-cyber-green transition-colors duration-300" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/kisara-beddawala-809980330"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 rounded-lg bg-cyber-surface border border-cyber-green/15
-                       hover:border-cyber-green/40 hover:bg-cyber-green/10
-                       hover:shadow-[0_0_15px_rgba(0,255,65,0.15)]
-                       transition-all duration-300 group"
-          >
-            <FaLinkedin className="text-xl text-cyber-green/60 group-hover:text-cyber-green transition-colors duration-300" />
-          </a>
         </div>
       </div>
     </section>
