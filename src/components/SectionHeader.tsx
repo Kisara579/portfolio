@@ -8,8 +8,8 @@ type SectionHeaderProps = {
 function SectionHeader({ index, label, title, description }: SectionHeaderProps) {
   return (
     <div className="mb-12">
-      <div className="flex items-center gap-2.5 text-xs font-mono text-minimal-accent uppercase tracking-[0.14em]">
-        <span className="tabular-nums text-minimal-accent/70">{index}</span>
+      <div className="flex items-center gap-2.5 text-xs font-mono text-minimal-accent-ink uppercase tracking-[0.14em]">
+        <span className="tabular-nums text-minimal-accent-ink">{index}</span>
         <span className="text-minimal-border-hover">/</span>
         <span>{label}</span>
       </div>

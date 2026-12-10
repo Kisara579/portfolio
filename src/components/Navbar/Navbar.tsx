@@ -22,6 +22,7 @@ function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
+      if (window.location.pathname !== "/") return;
 
       // Highlight Contact when scrolled to the bottom of the page
       if (
@@ -109,6 +110,7 @@ function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
+            id="mobile-navigation"
             className="mt-20 mx-auto w-[calc(100%-32px)] max-w-sm rounded-2xl bg-white border border-minimal-border p-2 shadow-nav"
             onClick={(e) => e.stopPropagation()}
           >
@@ -120,7 +122,7 @@ function Navbar() {
                 data-menu-first={itemIndex === 0 ? "" : undefined}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-colors duration-200 ${
                   active === id
-                    ? "bg-minimal-accent-light text-minimal-accent font-medium"
+                    ? "bg-minimal-accent-light text-minimal-accent-ink font-medium"
                     : "text-minimal-text-secondary hover:bg-minimal-accent-light/60 hover:text-minimal-text"
                 }`}
               >
@@ -132,7 +134,7 @@ function Navbar() {
               href="/Kisara_Beddawala_CV.pdf"
               download="Kisara_Beddawala_CV.pdf"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-minimal-accent text-white text-sm font-medium"
+              className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-minimal-accent text-minimal-text text-sm font-medium"
             >
               <FiDownload className="w-4 h-4" />
               Download CV
@@ -156,7 +158,7 @@ function Navbar() {
           onClick={() => setMenuOpen(false)}
           className="font-display text-base font-semibold text-minimal-text tracking-[-0.02em] hover:opacity-80 transition-opacity duration-200"
         >
-          kisara<span className="text-minimal-accent">.</span>
+          kisara<span className="text-minimal-accent-ink">.</span>
         </a>
 
         {/* Mobile menu button */}
@@ -167,6 +169,7 @@ function Navbar() {
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           {menuOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
         </button>
@@ -180,7 +183,7 @@ function Navbar() {
                   href={`/#${id}`}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm transition-colors duration-200 ${
                     active === id
-                      ? "text-minimal-accent bg-minimal-accent-light font-medium"
+                      ? "text-minimal-accent-ink bg-minimal-accent-light font-medium"
                       : "text-minimal-text-secondary hover:text-minimal-text hover:bg-minimal-accent-light/50"
                   }`}
                 >
@@ -207,7 +210,7 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="p-2 rounded-full text-minimal-text-secondary hover:text-minimal-accent hover:bg-minimal-accent-light/60 transition-colors duration-200"
+            className="p-2 rounded-full text-minimal-text-secondary hover:text-minimal-accent-ink hover:bg-minimal-accent-light/60 transition-colors duration-200"
           >
             <FiGithub className="w-4 h-4" />
           </a>

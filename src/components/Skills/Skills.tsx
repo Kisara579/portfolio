@@ -61,9 +61,9 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="w-full py-24 scroll-mt-16 bg-minimal-tint/70 border-t border-minimal-border/70"
+      className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-minimal-tint/70 py-16 sm:py-24"
     >
-      <div className="max-w-4xl mx-auto px-6">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div
           ref={elementRef}
           className={`fade-in ${isVisible ? "visible" : ""}`}
@@ -89,7 +89,7 @@ function Skills() {
               >
                 {/* Card top */}
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center">
                     {category.icon}
                   </div>
                   <span className="text-[11px] font-mono text-minimal-text-muted uppercase tracking-wider">
@@ -127,7 +127,7 @@ function Skills() {
                   {category.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="text-xs px-2.5 py-0.5 rounded-full bg-minimal-accent-light text-minimal-accent border border-minimal-accent-soft/60"
+                      className="text-xs px-2.5 py-0.5 rounded-full bg-minimal-accent-light text-minimal-accent-ink border border-minimal-accent-soft/60"
                     >
                       {tool}
                     </span>

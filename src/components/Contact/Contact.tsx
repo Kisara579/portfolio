@@ -63,17 +63,17 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="w-full py-24 scroll-mt-16 bg-minimal-tint/70 border-t border-minimal-border/70"
+      className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-minimal-tint/70 py-16 sm:py-24"
     >
-      <div className="max-w-4xl mx-auto px-6">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div
           ref={elementRef}
           className={`fade-in ${isVisible ? "visible" : ""}`}
         >
           <SectionHeader
-            index="04"
+            index="07"
             label="Contact"
-            title="Get in touch"
+            title="Have an interesting problem to solve?"
             description="Reach out directly or send a quick note about software, security, or research."
           />
 
@@ -86,14 +86,14 @@ function Contact() {
                   href={`mailto:${EMAIL}`}
                   className="flex items-center gap-3 min-w-0 group"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center shrink-0">
                     <FiMail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-[11px] font-mono text-minimal-text-muted uppercase tracking-wider">
                       Email
                     </div>
-                    <div className="text-sm font-medium text-minimal-text group-hover:text-minimal-accent transition-colors truncate">
+                    <div className="text-sm font-medium text-minimal-text group-hover:text-minimal-accent-ink transition-colors truncate">
                       {EMAIL}
                     </div>
                   </div>
@@ -103,12 +103,13 @@ function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-minimal-text-secondary hover:text-minimal-accent hover:bg-minimal-accent-light border border-minimal-border transition-colors duration-200 inline-flex items-center gap-1 shrink-0"
+                  aria-live="polite"
+                  className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-minimal-text-secondary hover:text-minimal-accent-ink hover:bg-minimal-accent-light border border-minimal-border transition-colors duration-200 inline-flex items-center gap-1 shrink-0"
                 >
                   {copied ? (
                     <>
-                      <FiCheck className="w-3.5 h-3.5 text-minimal-accent" />
-                      <span className="text-minimal-accent">Copied</span>
+                      <FiCheck className="w-3.5 h-3.5 text-minimal-accent-ink" />
+                      <span className="text-minimal-accent-ink">Copied</span>
                     </>
                   ) : (
                     <>
@@ -129,21 +130,24 @@ function Contact() {
                   className="p-4 rounded-2xl bg-white border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex items-center justify-between gap-3 group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center shrink-0">
                       {social.icon}
                     </div>
                     <div className="min-w-0">
                       <div className="text-[11px] font-mono text-minimal-text-muted uppercase tracking-wider">
                         {social.label}
                       </div>
-                      <div className="text-sm font-medium text-minimal-text group-hover:text-minimal-accent transition-colors truncate">
+                      <div className="text-sm font-medium text-minimal-text group-hover:text-minimal-accent-ink transition-colors truncate">
                         {social.handle}
                       </div>
                     </div>
                   </div>
-                  <FiArrowUpRight className="w-4 h-4 text-minimal-text-muted group-hover:text-minimal-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" />
+                  <FiArrowUpRight className="w-4 h-4 text-minimal-text-muted group-hover:text-minimal-accent-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" />
                 </a>
               ))}
+              <p className="px-1 pt-2 text-sm text-minimal-text-muted">
+                Based in Sri Lanka
+              </p>
 
             </div>
 
@@ -217,13 +221,13 @@ function Contact() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-full bg-minimal-accent text-white text-sm font-medium hover:bg-minimal-accent-dark transition-colors duration-200 self-start"
+                    className="px-6 py-2.5 rounded-full bg-minimal-accent text-minimal-text text-sm font-medium hover:bg-minimal-accent-dark transition-colors duration-200 self-start"
                   >
                     Send Message
                   </button>
 
                   {submitted && (
-                    <p className="text-xs text-minimal-accent flex items-center gap-1.5">
+                    <p role="status" className="text-xs text-minimal-accent-ink flex items-center gap-1.5">
                       <FiCheck className="w-3.5 h-3.5 shrink-0" />
                       <span>Mail draft opened for {EMAIL}</span>
                     </p>

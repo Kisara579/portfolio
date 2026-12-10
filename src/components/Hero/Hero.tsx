@@ -53,7 +53,7 @@ const Hero = () => {
         </h1>
 
         {/* Professional positioning */}
-        <div className="mt-5 max-w-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.12em] text-minimal-accent">
+        <div className="mt-5 max-w-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.12em] text-minimal-accent-ink">
           Computer Science Undergraduate
           <span className="mx-2 text-minimal-border">/</span>
           Software · Cybersecurity · AI
@@ -69,7 +69,7 @@ const Hero = () => {
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
           <a
             href="#projects"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-minimal-accent text-white text-sm font-medium hover:bg-minimal-accent-dark transition-colors duration-200 group"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-minimal-accent text-minimal-text text-sm font-medium hover:bg-minimal-accent-dark transition-colors duration-200 group"
           >
             <span>View Projects</span>
             <FiArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
@@ -99,7 +99,7 @@ const Hero = () => {
               target={link.href.startsWith("mailto:") ? undefined : "_blank"}
               rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
               aria-label={link.label}
-              className="p-2.5 rounded-full text-minimal-text-muted hover:text-minimal-accent hover:bg-minimal-accent-light transition-colors duration-200"
+              className="p-2.5 rounded-full text-minimal-text-muted hover:text-minimal-accent-ink hover:bg-minimal-accent-light transition-colors duration-200"
             >
               {link.icon}
             </a>
@@ -111,7 +111,7 @@ const Hero = () => {
       <a
         href="#about"
         aria-label="Scroll to About section"
-        className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-minimal-text-muted hover:text-minimal-accent transition-colors duration-200"
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-minimal-text-muted hover:text-minimal-accent-ink transition-colors duration-200"
       >
         <span className="text-[11px] font-mono uppercase tracking-[0.18em]">
           Scroll
