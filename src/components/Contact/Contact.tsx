@@ -71,7 +71,7 @@ function Contact() {
           className={`fade-in ${isVisible ? "visible" : ""}`}
         >
           <SectionHeader
-            index="07"
+            index="08"
             label="Contact"
             title="Have an interesting problem to solve?"
             description="Reach out directly or send a quick note about software, security, or research."

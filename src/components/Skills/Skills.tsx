@@ -70,7 +70,7 @@ function Skills() {
         >
           <SectionHeader
             index="02"
-            label="Skills"
+            label="Expertise"
             title="Areas of focus & stack"
             description="Disciplines and technologies I'm actively building with as I deepen my cybersecurity and software engineering foundation."
           />

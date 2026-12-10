@@ -32,7 +32,7 @@ A modern, responsive portfolio website built with React, TypeScript, and Tailwin
 
 Before you begin, ensure you have the following installed:
 
-- [Node.js](https://nodejs.org/) (version 14 or higher)
+- [Node.js](https://nodejs.org/) (version 20.19+ or 22.12+)
 - npm (comes with Node.js) or [yarn](https://yarnpkg.com/)
 
 ## 🔧 Installation
@@ -40,7 +40,7 @@ Before you begin, ensure you have the following installed:
 1. Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Kisara579/portfolio.git
 cd portfolio
 ```
 
@@ -97,13 +97,14 @@ portfolio/
 │   ├── assets/        # Images, fonts, and other assets
 │   ├── components/    # React components
 │   │   ├── About/     # About section component
-│   │   ├── Achievements/
+│   │   ├── Certifications/
 │   │   ├── Contact/   # Contact section component
 │   │   ├── Experience/
 │   │   ├── Hero/      # Hero section component
 │   │   ├── Navbar/    # Navigation bar component
 │   │   ├── Projects/  # Projects section components
 │   │   ├── Research/
+│   │   ├── Volunteering/
 │   │   └── Skills/    # Skills section component
 │   ├── data/          # Project content
 │   ├── App.tsx        # Main application component
@@ -125,7 +126,8 @@ portfolio/
 2. **About Section**: Edit `src/components/About/About.tsx`
 3. **Skills**: Edit `src/components/Skills/Skills.tsx`
 4. **Projects**: Edit `src/data/projects.ts` and the components in `src/components/Projects/`
-5. **Contact Information**: Edit `src/components/Contact/Contact.tsx`
+5. **Experience and volunteering**: Edit components under `src/components/Experience/` and `src/components/Volunteering/`
+6. **Contact Information**: Edit `src/components/Contact/Contact.tsx`
 
 ### Styling
 
@@ -139,6 +141,10 @@ portfolio/
 
 1. Build the project: `npm run build`
 2. Drag and drop the `dist/` folder to [Netlify](https://app.netlify.com/)
+
+The project detail pages use client-side routes. Configure static hosts to serve
+`index.html` for `/projects/*` requests if the host does not provide SPA fallback
+rewrites automatically.
 
 ### Deploy to Vercel
 

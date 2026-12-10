@@ -8,24 +8,6 @@ const roles = [
     role: "Software Engineer Intern",
     detail: "Project association: RGMS.",
   },
-  {
-    period: "2026",
-    organization: "FOSS UoK",
-    role: "Logistics Team Lead",
-    detail: "Developer Summit '26.",
-  },
-  {
-    period: "2026",
-    organization: "UOK ISACA",
-    role: "Technical Team",
-    detail: "CipherHunt '26.",
-  },
-  {
-    period: "2026",
-    organization: "LAUNCH '26",
-    role: "Technical Committee",
-    detail: "Committee involvement.",
-  },
 ];
 
 function Experience() {
@@ -39,10 +21,10 @@ function Experience() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div ref={elementRef} className={`fade-in ${isVisible ? "visible" : ""}`}>
           <SectionHeader
-            index="05"
+            index="06"
             label="Experience"
-            title="Work and community"
-            description="Professional and extracurricular roles, kept to the responsibilities and affiliations currently verified."
+            title="Professional experience"
+            description="A focused view of my professional role and its verified project association."
           />
 
           <ol className="divide-y divide-minimal-border border-y border-minimal-border">

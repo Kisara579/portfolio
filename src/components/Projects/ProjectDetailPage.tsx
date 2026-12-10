@@ -28,11 +28,19 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
     const openGraphUrl = document.querySelector<HTMLMetaElement>(
       'meta[property="og:url"]',
     );
+    const twitterTitle = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:title"]',
+    );
+    const twitterDescription = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:description"]',
+    );
     const previousDescription = description?.content;
     const previousCanonical = canonical?.href;
     const previousOpenGraphTitle = openGraphTitle?.content;
     const previousOpenGraphDescription = openGraphDescription?.content;
     const previousOpenGraphUrl = openGraphUrl?.content;
+    const previousTwitterTitle = twitterTitle?.content;
+    const previousTwitterDescription = twitterDescription?.content;
 
     document.title = `${project.title} | Kisara Beddawala`;
     if (description) description.content = project.description;
@@ -42,6 +50,8 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
     if (openGraphUrl) {
       openGraphUrl.content = `https://kisara.work/projects/${project.slug}`;
     }
+    if (twitterTitle) twitterTitle.content = `${project.title} | Kisara Beddawala`;
+    if (twitterDescription) twitterDescription.content = project.description;
 
     return () => {
       document.title = previousTitle;
@@ -57,6 +67,12 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
       }
       if (openGraphUrl && previousOpenGraphUrl) {
         openGraphUrl.content = previousOpenGraphUrl;
+      }
+      if (twitterTitle && previousTwitterTitle) {
+        twitterTitle.content = previousTwitterTitle;
+      }
+      if (twitterDescription && previousTwitterDescription) {
+        twitterDescription.content = previousTwitterDescription;
       }
     };
   }, [project]);
@@ -89,8 +105,9 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
       ? [
           "Low birth weight research",
           "Preterm delivery research",
-          "Data analysis and model development/evaluation",
-          "Research dashboard contributions and presentations",
+          "Model development and comparison using XGBoost, Random Forest, Logistic Regression and Linear SVM",
+          "Data analysis, evaluation and research dashboard contributions",
+          "Research presentations and paper contributions",
         ]
       : project.focusAreas ?? [];
   const relatedProjects = projects.filter(

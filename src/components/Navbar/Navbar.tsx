@@ -6,10 +6,11 @@ const navItems = [
   { index: "01", label: "About", id: "about" },
   { index: "02", label: "Expertise", id: "skills" },
   { index: "03", label: "Projects", id: "projects" },
-  { index: "04", label: "Research", id: "research" },
-  { index: "05", label: "Experience", id: "experience" },
-  { index: "06", label: "Achievements", id: "achievements" },
-  { index: "07", label: "Contact", id: "contact" },
+  { index: "04", label: "Research & Achievements", id: "research-achievements" },
+  { index: "05", label: "Certifications", id: "certifications" },
+  { index: "06", label: "Experience", id: "experience" },
+  { index: "07", label: "Volunteering & Leadership", id: "volunteering" },
+  { index: "08", label: "Contact", id: "contact" },
 ];
 
 function Navbar() {
@@ -102,7 +103,7 @@ function Navbar() {
       {/* Mobile menu overlay */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-40 sm:hidden bg-minimal-text/10 backdrop-blur-sm pointer-events-auto"
+          className="fixed inset-0 z-40 2xl:hidden bg-minimal-text/10 backdrop-blur-sm pointer-events-auto"
           onClick={() => setMenuOpen(false)}
         >
           <div
@@ -146,7 +147,7 @@ function Navbar() {
       {/* Main navbar */}
       <nav
         aria-label="Primary navigation"
-        className={`relative z-50 max-w-4xl mx-auto px-5 py-2.5 flex justify-between items-center rounded-full transition-all duration-300 pointer-events-auto ${
+        className={`relative z-50 max-w-[1400px] mx-auto px-5 py-2.5 flex justify-between items-center rounded-full transition-all duration-300 pointer-events-auto ${
           scrolled
             ? "bg-white/85 backdrop-blur-md border border-minimal-border shadow-nav"
             : "bg-transparent border border-transparent"
@@ -165,7 +166,7 @@ function Navbar() {
         <button
           ref={menuTriggerRef}
           type="button"
-          className="sm:hidden text-minimal-text p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
+          className="2xl:hidden text-minimal-text p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
@@ -175,19 +176,19 @@ function Navbar() {
         </button>
 
         {/* Desktop nav */}
-        <div className="hidden sm:flex items-center gap-1">
+        <div className="hidden 2xl:flex items-center gap-1">
           <ul className="flex items-center gap-1">
             {navItems.map(({ index, label, id }) => (
               <li key={id}>
                 <a
                   href={`/#${id}`}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm transition-colors duration-200 ${
+                  className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-full text-xs transition-colors duration-200 ${
                     active === id
                       ? "text-minimal-accent-ink bg-minimal-accent-light font-medium"
                       : "text-minimal-text-secondary hover:text-minimal-text hover:bg-minimal-accent-light/50"
                   }`}
                 >
-                  <span className="font-mono text-[10px] tabular-nums">{index}</span>
+                  <span className="font-mono text-[9px] tabular-nums">{index}</span>
                   <span>{label}</span>
                 </a>
               </li>

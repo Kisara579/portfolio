@@ -61,8 +61,17 @@ export const projects: Project[] = [
     category: "Machine Learning & Research",
     title: "AI-Based Birth Cohort Study",
     description:
-      "Research exploring machine-learning approaches to low birth weight and preterm delivery prediction.",
-    techStack: ["Python", "Scikit-learn", "XGBoost"],
+      "Maternal and neonatal risk-prediction research, including low birth weight and preterm delivery, with a web dashboard.",
+    techStack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "Vite",
+      "React Router",
+      "Scikit-learn",
+      "XGBoost",
+      "Pandas",
+    ],
     githubUrl: "https://github.com/Kisara579/AI_based_Birth_Cohort_Study",
     status: "Completed",
     slug: "birth-cohort-study",
@@ -71,7 +80,9 @@ export const projects: Project[] = [
     focusAreas: [
       "Low birth weight classification research",
       "Preterm delivery prediction research",
+      "Model comparison using XGBoost, Random Forest, Logistic Regression and Linear SVM",
       "Data analysis and model evaluation",
+      "Research dashboard contributions",
     ],
     verificationNote:
       "No model scores or clinical conclusions are stated here because verified evaluation results were not provided.",

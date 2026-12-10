@@ -7,16 +7,16 @@ function Research() {
 
   return (
     <section
-      id="research"
+      id="research-achievements"
       className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-minimal-bg py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div ref={elementRef} className={`fade-in ${isVisible ? "visible" : ""}`}>
           <SectionHeader
             index="04"
-            label="Research"
-            title="Research with practical questions"
-            description="A research contribution on feature reduction for low birth weight classification, alongside broader birth cohort study work."
+            label="Research & Achievements"
+            title="Research with practical impact"
+            description="Research on low birth weight and preterm delivery, with conference recognition."
           />
 
           <article className="grid gap-8 border-y border-minimal-border py-8 md:grid-cols-12 md:gap-12">
@@ -56,6 +56,23 @@ function Research() {
                 <FiArrowUpRight aria-hidden="true" />
               </a>
             </div>
+          </article>
+          <article className="mt-8 grid gap-4 border-b border-minimal-border pb-8 sm:grid-cols-[1fr_auto] sm:items-center">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-accent-ink">
+                FCTSRS 2026 <span className="px-2 text-minimal-border">/</span>
+                Session 05
+              </p>
+              <h3 className="mt-2 font-display text-xl font-semibold tracking-tight">
+                Best Presenter
+              </h3>
+              <p className="mt-1 text-sm text-minimal-text-secondary">
+                Recognition for preterm delivery research.
+              </p>
+            </div>
+            <p className="font-mono text-xs uppercase tracking-wider text-minimal-text-muted">
+              Research recognition
+            </p>
           </article>
         </div>
       </div>
