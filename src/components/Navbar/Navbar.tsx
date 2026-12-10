@@ -101,48 +101,51 @@ function Navbar() {
   return (
     <header className="w-full fixed top-0 left-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
       {/* Mobile menu overlay */}
-      {menuOpen && (
+      <div
+        className={`mobile-menu-overlay fixed inset-0 z-40 2xl:hidden ${
+          menuOpen ? "is-open" : ""
+        }`}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+        onClick={() => setMenuOpen(false)}
+      >
         <div
-          className="fixed inset-0 z-40 2xl:hidden bg-minimal-text/10 backdrop-blur-sm pointer-events-auto"
-          onClick={() => setMenuOpen(false)}
+          ref={mobileMenuRef}
+          role="dialog"
+          aria-modal={menuOpen || undefined}
+          aria-label="Mobile navigation"
+          id="mobile-navigation"
+          className="mobile-menu-panel mt-20 mx-auto w-[calc(100%-32px)] max-w-sm rounded-2xl bg-white border border-minimal-border p-2 shadow-nav"
+          onClick={(e) => e.stopPropagation()}
         >
-          <div
-            ref={mobileMenuRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            id="mobile-navigation"
-            className="mt-20 mx-auto w-[calc(100%-32px)] max-w-sm rounded-2xl bg-white border border-minimal-border p-2 shadow-nav"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {navItems.map(({ index, label, id }, itemIndex) => (
-              <a
-                key={id}
-                href={`/#${id}`}
-                onClick={() => setMenuOpen(false)}
-                data-menu-first={itemIndex === 0 ? "" : undefined}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-colors duration-200 ${
-                  active === id
-                    ? "bg-minimal-accent-light text-minimal-accent-ink font-medium"
-                    : "text-minimal-text-secondary hover:bg-minimal-accent-light/60 hover:text-minimal-text"
-                }`}
-              >
-                <span className="font-mono text-xs tabular-nums">{index}</span>
-                <span>{label}</span>
-              </a>
-            ))}
+          {navItems.map(({ index, label, id }, itemIndex) => (
             <a
-              href="/Kisara_Beddawala_CV.pdf"
-              download="Kisara_Beddawala_CV.pdf"
+              key={id}
+              href={`/#${id}`}
               onClick={() => setMenuOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-minimal-accent text-minimal-text text-sm font-medium"
+              data-menu-first={itemIndex === 0 ? "" : undefined}
+              aria-current={active === id ? "location" : undefined}
+              className={`mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-colors duration-200 ${
+                active === id
+                  ? "bg-minimal-accent-light text-minimal-accent-ink font-medium"
+                  : "text-minimal-text-secondary hover:bg-minimal-accent-light/60 hover:text-minimal-text"
+              }`}
             >
-              <FiDownload className="w-4 h-4" />
-              Download CV
+              <span className="font-mono text-xs tabular-nums">{index}</span>
+              <span>{label}</span>
             </a>
-          </div>
+          ))}
+          <a
+            href="/Kisara_Beddawala_CV.pdf"
+            download="Kisara_Beddawala_CV.pdf"
+            onClick={() => setMenuOpen(false)}
+            className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-minimal-accent text-minimal-text text-sm font-medium"
+          >
+            <FiDownload className="w-4 h-4" />
+            Download CV
+          </a>
         </div>
-      )}
+      </div>
 
       {/* Main navbar */}
       <nav
@@ -182,7 +185,8 @@ function Navbar() {
               <li key={id}>
                 <a
                   href={`/#${id}`}
-                  className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-full text-xs transition-colors duration-200 ${
+                  aria-current={active === id ? "location" : undefined}
+                  className={`nav-link inline-flex items-center gap-1 px-2 py-1.5 rounded-full text-xs transition-colors duration-200 ${
                     active === id
                       ? "text-minimal-accent-ink bg-minimal-accent-light font-medium"
                       : "text-minimal-text-secondary hover:text-minimal-text hover:bg-minimal-accent-light/50"

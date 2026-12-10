@@ -24,7 +24,11 @@ function About() {
         >
           <SectionHeader index="01" label="About" title="A bit about me" />
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+          <div
+            className={`grid grid-cols-1 md:grid-cols-12 gap-10 items-start stagger-children ${
+              isVisible ? "visible" : ""
+            }`}
+          >
             {/* Narrative */}
             <div className="md:col-span-7 space-y-5 text-[15px] sm:text-base text-minimal-text-secondary leading-[1.75]">
               <p>
@@ -47,7 +51,11 @@ function About() {
             </div>
 
             {/* Structured snapshot card */}
-            <div className="md:col-span-5 rounded-2xl bg-minimal-bg border border-minimal-border divide-y divide-minimal-border shadow-card">
+            <div
+              className={`md:col-span-5 rounded-2xl bg-minimal-bg border border-minimal-border divide-y divide-minimal-border shadow-card stagger-children ${
+                isVisible ? "visible" : ""
+              }`}
+            >
               {profileHighlights.map((item) => (
                 <div
                   key={item.label}

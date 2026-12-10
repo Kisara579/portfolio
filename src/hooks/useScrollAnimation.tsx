@@ -5,6 +5,11 @@ export function useScrollAnimation(threshold = 0.05, triggerOnce = true) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      const frameId = window.requestAnimationFrame(() => setIsVisible(true));
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
     const element = elementRef.current;
     if (!element) return;
 

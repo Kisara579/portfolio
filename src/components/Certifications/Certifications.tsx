@@ -27,7 +27,11 @@ function Certifications() {
             description="Selected learning credentials and workshops. Exact certificate titles and dates are shown only where verified."
           />
 
-          <ul className="grid gap-x-10 sm:grid-cols-2">
+          <ul
+            className={`grid gap-x-10 sm:grid-cols-2 stagger-children ${
+              isVisible ? "visible" : ""
+            }`}
+          >
             {learning.map((item, index) => (
               <li
                 key={item}

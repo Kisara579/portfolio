@@ -33,8 +33,8 @@ function Hero() {
           </p>
 
           <h1 className="mt-6 font-display text-[3.4rem] font-semibold leading-[0.9] tracking-[-0.065em] text-minimal-text sm:text-7xl lg:text-[5.6rem]">
-            <span className="block">Kisara</span>
-            <span className="block">Beddawala</span>
+            <span className="hero-title-line">Kisara</span>
+            <span className="hero-title-line">Beddawala</span>
           </h1>
 
           <p className="mt-7 max-w-2xl font-display text-xl leading-snug tracking-[-0.025em] text-minimal-text sm:text-2xl">
@@ -50,7 +50,7 @@ function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#projects"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-minimal-accent px-6 py-3 text-sm font-medium text-minimal-text transition-colors hover:bg-minimal-accent-dark"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-minimal-accent px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:bg-minimal-accent-dark motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-card"
             >
               Explore my work
               <FiArrowRight
@@ -60,14 +60,14 @@ function Hero() {
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-colors hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
             >
               Contact me
             </a>
             <a
               href="/Kisara_Beddawala_CV.pdf"
               download="Kisara_Beddawala_CV.pdf"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-colors hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
             >
               <FiDownload aria-hidden="true" className="h-4 w-4" />
               Download CV
@@ -93,9 +93,9 @@ function Hero() {
         <figure className="hero-portrait relative mx-auto w-full max-w-md lg:col-span-5 lg:ml-auto lg:max-w-[460px]">
           <span
             aria-hidden="true"
-            className="absolute -right-2 top-7 z-10 h-16 w-1 bg-minimal-accent sm:-right-3 sm:h-20"
+            className="hero-accent-mark absolute -right-2 top-7 z-10 h-16 w-1 bg-minimal-accent sm:-right-3 sm:h-20"
           />
-          <div className="aspect-[4/5] overflow-hidden border border-minimal-border bg-minimal-tint">
+          <div className="hero-photo-frame relative aspect-[4/5] overflow-hidden border border-minimal-border bg-minimal-tint">
             <img
               src={UserImage}
               alt="Kisara Beddawala"

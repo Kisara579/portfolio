@@ -28,7 +28,7 @@ function ProjectCard({
 }: ProjectCardProps) {
   return (
     <article
-      className={`group p-6 sm:p-7 rounded-2xl bg-minimal-bg/60 border border-minimal-border shadow-card hover:bg-white hover:border-minimal-border-hover hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col ${
+      className={`project-card group p-6 sm:p-7 rounded-2xl bg-minimal-bg/60 border border-minimal-border shadow-card hover:bg-white hover:border-minimal-border-hover hover:shadow-card-hover motion-safe:hover:-translate-y-0.5 transition-all duration-200 flex flex-col ${
         featured ? "sm:col-span-2" : ""
       }`}
     >
@@ -55,7 +55,13 @@ function ProjectCard({
       >
         <div className={featured ? "md:col-span-8" : ""}>
           <h3 className="text-lg font-semibold text-minimal-text mb-2.5 group-hover:text-minimal-accent-ink transition-colors duration-200">
-            {title}
+            {slug ? (
+              <a href={`/projects/${slug}`} className="project-title-link">
+                {title}
+              </a>
+            ) : (
+              title
+            )}
           </h3>
           <p className="text-sm text-minimal-text-secondary leading-relaxed">
             {description}

@@ -102,7 +102,9 @@ function Skills() {
                 </h3>
 
                 <ul
-                  className={`mb-5 flex-grow ${
+                  className={`mb-5 flex-grow stagger-children ${
+                    isVisible ? "visible" : ""
+                  } ${
                     category.wide
                       ? "grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5"
                       : "space-y-2.5"
@@ -123,7 +125,11 @@ function Skills() {
                 </ul>
 
                 {/* Key tools */}
-                <div className="pt-4 border-t border-minimal-border/70 flex flex-wrap gap-1.5">
+                <div
+                  className={`pt-4 border-t border-minimal-border/70 flex flex-wrap gap-1.5 stagger-children ${
+                    isVisible ? "visible" : ""
+                  }`}
+                >
                   {category.tools.map((tool) => (
                     <span
                       key={tool}

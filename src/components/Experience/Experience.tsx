@@ -27,7 +27,11 @@ function Experience() {
             description="A focused view of my professional role and its verified project association."
           />
 
-          <ol className="divide-y divide-minimal-border border-y border-minimal-border">
+          <ol
+            className={`divide-y divide-minimal-border border-y border-minimal-border stagger-children ${
+              isVisible ? "visible" : ""
+            }`}
+          >
             {roles.map((item) => (
               <li
                 key={`${item.organization}-${item.role}`}

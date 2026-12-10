@@ -77,9 +77,17 @@ function Contact() {
             description="Reach out directly or send a quick note about software, security, or research."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div
+            className={`grid grid-cols-1 md:grid-cols-12 gap-6 items-start stagger-children ${
+              isVisible ? "visible" : ""
+            }`}
+          >
             {/* Direct channels */}
-            <div className="md:col-span-5 space-y-3">
+            <div
+              className={`md:col-span-5 space-y-3 stagger-children ${
+                isVisible ? "visible" : ""
+              }`}
+            >
               {/* Email card with copy */}
               <div className="p-4 rounded-2xl bg-white border border-minimal-border shadow-card flex items-center justify-between gap-3">
                 <a

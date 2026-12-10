@@ -124,7 +124,7 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
       </a>
       <Navbar />
       <main id="project-content">
-        <article className="mx-auto max-w-6xl px-5 pb-20 pt-32 sm:px-8 sm:pb-28 sm:pt-40">
+        <article className="case-study-page mx-auto max-w-6xl px-5 pb-20 pt-32 sm:px-8 sm:pb-28 sm:pt-40">
           <a
             href="/#projects"
             className="inline-flex items-center gap-2 text-sm text-minimal-text-secondary transition-colors hover:text-minimal-accent-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-minimal-accent"
@@ -139,7 +139,7 @@ function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
                 {project.index} <span className="px-2 text-minimal-border">/</span>
                 {project.category}
               </p>
-              <h1 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">
+              <h1 className="case-study-title mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">
                 {project.title}
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-minimal-text-secondary">

@@ -36,7 +36,11 @@ function Volunteering() {
             description="Technical and organizational contributions to university events and communities."
           />
 
-          <ol className="divide-y divide-minimal-border border-y border-minimal-border">
+          <ol
+            className={`divide-y divide-minimal-border border-y border-minimal-border stagger-children ${
+              isVisible ? "visible" : ""
+            }`}
+          >
             {contributions.map((item, index) => (
               <li
                 key={item.event}
