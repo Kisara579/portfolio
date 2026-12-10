@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════
-   MINIMAL GREEN THEME — Global Styles
+   LIGHT / ORANGE EDITORIAL THEME
    ═══════════════════════════════════════ */
 
 html {
@@ -14,15 +14,21 @@ html {
 
 body {
   overflow-x: hidden;
-  background-color: #fbfdfb;
-  color: #122016;
+  background-color: #F7F6F2;
+  color: #171717;
   font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(31, 122, 68, 0.14);
-  color: #122016;
+  background: rgba(240, 100, 50, 0.18);
+  color: #171717;
 }
 
 /* Scrollbar */
@@ -33,11 +39,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cfe8d5;
+  background: #D9D6CE;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1f7a44;
+  background: #F06432;
 }
 
 /* ═══════════════════════════════════════

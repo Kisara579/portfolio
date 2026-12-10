@@ -74,7 +74,7 @@ function Contact() {
             index="04"
             label="Contact"
             title="Get in touch"
-            description="Open to collaboration, security research, and new opportunities. Reach out directly or send a quick note."
+            description="Reach out directly or send a quick note about software, security, or research."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
@@ -145,10 +145,6 @@ function Contact() {
                 </a>
               ))}
 
-              <p className="text-xs text-minimal-text-muted pt-2 px-1 leading-relaxed">
-                Open for internships, cybersecurity projects, and software
-                engineering collaborations.
-              </p>
             </div>
 
             {/* Contact form */}

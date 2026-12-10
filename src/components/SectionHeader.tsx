@@ -13,7 +13,7 @@ function SectionHeader({ index, label, title, description }: SectionHeaderProps)
         <span className="text-minimal-border-hover">/</span>
         <span>{label}</span>
       </div>
-      <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-minimal-text mt-2">
+      <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.035em] text-minimal-text mt-3">
         {title}
       </h2>
       <div className="mt-4 h-[2px] w-8 rounded-full bg-minimal-accent/70" />

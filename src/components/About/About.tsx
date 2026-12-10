@@ -6,7 +6,6 @@ const profileHighlights = [
   { label: "Internship", value: "Software Engineer Intern @ FCT Technologies", dot: true },
   { label: "Focus", value: "Cybersecurity & Secure Software Development" },
   { label: "Research", value: "ICATC 2026 Paper · Best Presenter FCTSRS 2026" },
-  { label: "Status", value: "Open to Opportunities", dot: true },
 ];
 
 function About() {

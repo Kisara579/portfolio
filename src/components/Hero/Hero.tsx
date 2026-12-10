@@ -1,13 +1,5 @@
-import { useEffect, useState } from "react";
 import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
-import UserImage from "../../assets/profile.jpg";
-
-const roles = [
-  "Ethical Hacker",
-  "Penetration Tester",
-  "Bug Hunter",
-  "Security Researcher",
-];
+import UserImage from "../../assets/Kisara Beddawala github.jpg";
 
 const quickLinks = [
   {
@@ -28,50 +20,18 @@ const quickLinks = [
 ];
 
 const Hero = () => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [charIndex, setCharIndex] = useState(0);
-
-  const currentRole = roles[roleIndex];
-  const displayText = currentRole.slice(0, charIndex);
-
-  useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && charIndex < currentRole.length) {
-      timeout = setTimeout(() => {
-        setCharIndex((prev) => prev + 1);
-      }, 75);
-    } else if (!isDeleting && charIndex === currentRole.length) {
-      timeout = setTimeout(() => {
-        setIsDeleting(true);
-      }, 2200);
-    } else if (isDeleting && charIndex > 0) {
-      timeout = setTimeout(() => {
-        setCharIndex((prev) => prev - 1);
-      }, 38);
-    } else {
-      timeout = setTimeout(() => {
-        setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % roles.length);
-      }, 250);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, currentRole.length]);
-
   return (
     <section
       id="home"
       className="relative flex flex-col justify-center items-center min-h-screen px-6 pt-28 pb-20 overflow-hidden"
     >
-      {/* Subtle ambient green wash */}
+      {/* Subtle orange accent wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[420px] -z-10"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(31, 122, 68, 0.06), transparent 75%)",
+            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(240, 100, 50, 0.08), transparent 75%)",
         }}
       />
 
@@ -82,35 +42,27 @@ const Hero = () => {
             <img
               src={UserImage}
               alt="Kisara Beddawala"
-              className="w-full h-full object-cover rounded-full"
+              className="w-full h-full object-cover object-[45%_center] rounded-full"
             />
           </div>
         </div>
 
-        {/* Availability pill */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-minimal-accent-light border border-minimal-accent-soft text-minimal-accent text-xs font-medium mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-minimal-accent" />
-          <span>CS Undergraduate · Open to Opportunities</span>
-        </div>
-
         {/* Name */}
-        <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] font-semibold tracking-[-0.03em] text-minimal-text leading-[1.1]">
+        <h1 className="font-display text-4xl sm:text-6xl md:text-[4.75rem] font-semibold tracking-[-0.055em] text-minimal-text leading-[0.95]">
           Kisara Beddawala
         </h1>
 
-        {/* Typewriter role */}
-        <div className="mt-4 h-7 flex items-center justify-center font-mono text-base sm:text-lg text-minimal-accent">
-          <span>{displayText}</span>
-          <span
-            aria-hidden="true"
-            className="inline-block w-[1.5px] h-5 bg-minimal-accent ml-1 animate-[pulse_1.4s_ease-in-out_infinite]"
-          />
+        {/* Professional positioning */}
+        <div className="mt-5 max-w-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.12em] text-minimal-accent">
+          Computer Science Undergraduate
+          <span className="mx-2 text-minimal-border">/</span>
+          Software · Cybersecurity · AI
         </div>
 
         {/* Concise bio */}
-        <p className="text-sm sm:text-base text-minimal-text-secondary mt-4 max-w-lg leading-relaxed">
-          Exploring web security, vulnerability analysis, and building cleaner,
-          safer software systems.
+        <p className="text-base sm:text-lg text-minimal-text-secondary mt-5 max-w-2xl leading-relaxed">
+          Engineering reliable software, exploring security, and applying intelligent
+          technologies to practical problems.
         </p>
 
         {/* CTA Buttons */}

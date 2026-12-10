@@ -1,18 +1,23 @@
-import { useEffect, useState } from "react";
-import { FiGithub, FiMenu, FiX } from "react-icons/fi";
+import { useEffect, useRef, useState } from "react";
+import { FiDownload, FiGithub, FiMenu, FiX } from "react-icons/fi";
 
 const navItems = [
-  { label: "Home", id: "home" },
-  { label: "About", id: "about" },
-  { label: "Skills", id: "skills" },
-  { label: "Projects", id: "projects" },
-  { label: "Contact", id: "contact" },
+  { index: "00", label: "Home", id: "home" },
+  { index: "01", label: "About", id: "about" },
+  { index: "02", label: "Expertise", id: "skills" },
+  { index: "03", label: "Projects", id: "projects" },
+  { index: "04", label: "Research", id: "research" },
+  { index: "05", label: "Experience", id: "experience" },
+  { index: "06", label: "Achievements", id: "achievements" },
+  { index: "07", label: "Contact", id: "contact" },
 ];
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -47,13 +52,48 @@ function Navbar() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const menuTrigger = menuTriggerRef.current;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+
+      if (e.key !== "Tab" || !mobileMenuRef.current) return;
+
+      const focusable = Array.from(
+        mobileMenuRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => !element.hasAttribute("disabled"));
+
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(() => {
+      mobileMenuRef.current?.querySelector<HTMLElement>("[data-menu-first]")?.focus();
+    });
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      window.requestAnimationFrame(() => menuTrigger?.focus());
+    };
   }, [menuOpen]);
 
   return (
@@ -65,23 +105,38 @@ function Navbar() {
           onClick={() => setMenuOpen(false)}
         >
           <div
+            ref={mobileMenuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             className="mt-20 mx-auto w-[calc(100%-32px)] max-w-sm rounded-2xl bg-white border border-minimal-border p-2 shadow-nav"
             onClick={(e) => e.stopPropagation()}
           >
-            {navItems.map(({ label, id }) => (
+            {navItems.map(({ index, label, id }, itemIndex) => (
               <a
                 key={id}
-                href={`#${id}`}
+                href={`/#${id}`}
                 onClick={() => setMenuOpen(false)}
-                className={`block px-4 py-3 rounded-xl text-sm transition-colors duration-200 ${
+                data-menu-first={itemIndex === 0 ? "" : undefined}
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-colors duration-200 ${
                   active === id
                     ? "bg-minimal-accent-light text-minimal-accent font-medium"
                     : "text-minimal-text-secondary hover:bg-minimal-accent-light/60 hover:text-minimal-text"
                 }`}
               >
-                {label}
+                <span className="font-mono text-xs tabular-nums">{index}</span>
+                <span>{label}</span>
               </a>
             ))}
+            <a
+              href="/Kisara_Beddawala_CV.pdf"
+              download="Kisara_Beddawala_CV.pdf"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-minimal-accent text-white text-sm font-medium"
+            >
+              <FiDownload className="w-4 h-4" />
+              Download CV
+            </a>
           </div>
         </div>
       )}
@@ -97,15 +152,16 @@ function Navbar() {
       >
         {/* Logo */}
         <a
-          href="#home"
+          href="/#home"
           onClick={() => setMenuOpen(false)}
-          className="text-base font-semibold text-minimal-text tracking-tight hover:opacity-80 transition-opacity duration-200"
+          className="font-display text-base font-semibold text-minimal-text tracking-[-0.02em] hover:opacity-80 transition-opacity duration-200"
         >
           kisara<span className="text-minimal-accent">.</span>
         </a>
 
         {/* Mobile menu button */}
         <button
+          ref={menuTriggerRef}
           type="button"
           className="sm:hidden text-minimal-text p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
           onClick={() => setMenuOpen((v) => !v)}
@@ -118,23 +174,33 @@ function Navbar() {
         {/* Desktop nav */}
         <div className="hidden sm:flex items-center gap-1">
           <ul className="flex items-center gap-1">
-            {navItems.map(({ label, id }) => (
+            {navItems.map(({ index, label, id }) => (
               <li key={id}>
                 <a
-                  href={`#${id}`}
-                  className={`px-3.5 py-1.5 rounded-full text-sm transition-colors duration-200 ${
+                  href={`/#${id}`}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm transition-colors duration-200 ${
                     active === id
                       ? "text-minimal-accent bg-minimal-accent-light font-medium"
                       : "text-minimal-text-secondary hover:text-minimal-text hover:bg-minimal-accent-light/50"
                   }`}
                 >
-                  {label}
+                  <span className="font-mono text-[10px] tabular-nums">{index}</span>
+                  <span>{label}</span>
                 </a>
               </li>
             ))}
           </ul>
 
           <span className="h-4 w-px bg-minimal-border mx-2" aria-hidden="true" />
+
+          <a
+            href="/Kisara_Beddawala_CV.pdf"
+            download="Kisara_Beddawala_CV.pdf"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 mr-1 rounded-full text-sm font-medium text-minimal-text border border-minimal-border hover:border-minimal-accent-soft hover:bg-minimal-accent-light/60 transition-colors duration-200"
+          >
+            <FiDownload className="w-3.5 h-3.5" />
+            <span>CV</span>
+          </a>
 
           <a
             href="https://github.com/kisara579"
