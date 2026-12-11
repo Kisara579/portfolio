@@ -83,13 +83,13 @@ function Skills() {
             {skillCategories.map((category) => (
               <div
                 key={category.title}
-                className={`p-6 rounded-2xl bg-white border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex flex-col ${
+                className={`skill-card p-6 rounded-2xl bg-white border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex flex-col ${
                   category.wide ? "sm:col-span-2" : ""
                 }`}
               >
                 {/* Card top */}
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center">
+                  <div className="skill-card__icon w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center">
                     {category.icon}
                   </div>
                   <span className="text-[11px] font-mono text-minimal-text-muted uppercase tracking-wider">
