@@ -34,20 +34,7 @@ h3 {
 }
 
 .hero-photo-frame img {
-  filter: sepia(0.055) saturate(0.96) brightness(1.01);
-}
-
-.hero-photo-frame::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    155deg,
-    rgb(247 246 242 / 8%),
-    rgb(240 100 50 / 3%)
-  );
-  content: "";
-  mix-blend-mode: soft-light;
-  pointer-events: none;
+  filter: none;
 }
 
 .hero-title-line {
