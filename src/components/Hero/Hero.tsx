@@ -26,9 +26,9 @@ function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:pb-20"
+      className="hero-section relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:pb-20"
     >
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="hero-copy lg:col-span-7">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-minimal-accent-ink">
             00 <span className="px-2 text-minimal-border">/</span> Computer Science
@@ -98,7 +98,7 @@ function Hero() {
             aria-hidden="true"
             className="hero-accent-mark absolute -right-2 top-7 z-10 h-16 w-1 bg-minimal-accent sm:-right-3 sm:h-20"
           />
-          <div className="hero-photo-frame relative aspect-[4/5] w-full overflow-hidden border border-minimal-border bg-minimal-tint">
+          <div className="hero-photo-frame relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-minimal-border bg-minimal-tint">
             <img
               src={UserImage}
               srcSet={`${UserImage480} 480w, ${UserImage768} 768w, ${UserImage960} 960w, ${UserImage} 1856w`}
@@ -106,7 +106,7 @@ function Hero() {
               width={1856}
               height={2304}
               alt="Kisara Beddawala"
-              className="block h-full w-full object-cover object-[50%_20%]"
+              className="hero-photo-image block h-full w-full object-cover object-[50%_20%]"
               decoding="async"
               fetchPriority="high"
             />
@@ -121,7 +121,7 @@ function Hero() {
       <a
         href="#about"
         aria-label="Scroll to About section"
-        className="mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-minimal-text-muted transition-colors hover:text-minimal-accent-ink lg:absolute lg:bottom-7 lg:left-1/2 lg:-translate-x-1/2"
+        className="relative z-10 mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-minimal-text-muted transition-colors hover:text-minimal-accent-ink lg:absolute lg:bottom-7 lg:left-1/2 lg:-translate-x-1/2"
       >
         <span className="h-px w-8 bg-minimal-accent" aria-hidden="true" />
         Scroll to explore
