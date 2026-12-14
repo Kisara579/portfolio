@@ -1,24 +1,18 @@
-import { FiArrowUp } from "react-icons/fi";
-import Hero from "./components/Hero/Hero.tsx";
-import About from "./components/About/About.tsx";
-import Skills from "./components/Skills/Skills.tsx";
-import Projects from "./components/Projects/Projects.tsx";
-import Contact from "./components/Contact/Contact.tsx";
-import Navbar from "./components/Navbar/Navbar.tsx";
-import Research from "./components/Research/Research.tsx";
-import Experience from "./components/Experience/Experience.tsx";
-import Certifications from "./components/Certifications/Certifications.tsx";
-import Volunteering from "./components/Volunteering/Volunteering.tsx";
-import ProjectDetailPage from "./components/Projects/ProjectDetailPage.tsx";
+"use client";
 
-const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+import { FiArrowUp } from "react-icons/fi";
+import Hero from "./Hero/Hero";
+import About from "./About/About";
+import Skills from "./Skills/Skills";
+import Projects from "./Projects/Projects";
+import Contact from "./Contact/Contact";
+import Navbar from "./Navbar/Navbar";
+import Research from "./Research/Research";
+import Experience from "./Experience/Experience";
+import Certifications from "./Certifications/Certifications";
+import Volunteering from "./Volunteering/Volunteering";
 
 function App() {
-  if (currentPath.startsWith("/projects/")) {
-    const projectSlug = currentPath.slice("/projects/".length);
-    return <ProjectDetailPage slug={projectSlug} />;
-  }
-
   return (
     <div className="min-h-screen bg-minimal-bg text-minimal-text">
       <a
