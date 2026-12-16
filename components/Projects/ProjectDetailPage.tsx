@@ -2,7 +2,6 @@
 
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
 import type { Project } from "../../data/projects";
-import { projects } from "../../data/projects";
 import Navbar from "../Navbar/Navbar";
 
 type ProjectDetailPageProps = {
@@ -10,19 +9,7 @@ type ProjectDetailPageProps = {
 };
 
 function ProjectDetailPage({ project }: ProjectDetailPageProps) {
-  const contributions =
-    project.slug === "birth-cohort-study"
-      ? [
-          "Low birth weight research",
-          "Preterm delivery research",
-          "Model development and comparison using XGBoost, Random Forest, Logistic Regression and Linear SVM",
-          "Data analysis, evaluation and research dashboard contributions",
-          "Research presentations and paper contributions",
-        ]
-      : project.focusAreas ?? [];
-  const relatedProjects = projects.filter(
-    (item) => item.slug && item.slug !== project.slug,
-  );
+  const contributions = project.focusAreas ?? [];
 
   return (
     <div className="min-h-screen bg-minimal-bg text-minimal-text">
@@ -92,6 +79,17 @@ function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             </p>
           </div>
 
+          {project.contributionSummary && (
+            <section className="mb-12 border-l-2 border-minimal-accent bg-white px-6 py-5">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-accent-ink">
+                My contribution
+              </p>
+              <p className="mt-3 max-w-4xl leading-relaxed text-minimal-text-secondary">
+                {project.contributionSummary}
+              </p>
+            </section>
+          )}
+
           <div className="grid gap-12 md:grid-cols-12 md:gap-16">
             <section className="md:col-span-7">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-accent-ink">
@@ -129,33 +127,6 @@ function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             </aside>
           </div>
 
-          <section className="mt-16 border-t border-minimal-border pt-8">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-accent-ink">
-              Continue exploring
-            </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {relatedProjects.map((related) => (
-                <a
-                  key={related.slug}
-                  href={`/projects/${related.slug}`}
-                  className="group flex items-center justify-between border border-minimal-border bg-white p-4 transition-colors hover:border-minimal-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-minimal-accent"
-                >
-                  <span>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-minimal-text-muted">
-                      {related.category}
-                    </span>
-                    <span className="mt-1 block font-display font-semibold">
-                      {related.title}
-                    </span>
-                  </span>
-                  <FiArrowUpRight
-                    aria-hidden="true"
-                    className="text-minimal-accent-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </a>
-              ))}
-            </div>
-          </section>
         </article>
       </main>
       <footer className="border-t border-minimal-border">

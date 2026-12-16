@@ -11,6 +11,7 @@ export type Project = {
   overview?: string;
   focusAreas?: string[];
   verificationNote?: string;
+  contributionSummary?: string;
 };
 
 export const projects: Project[] = [
@@ -19,7 +20,7 @@ export const projects: Project[] = [
     category: "Security Platform",
     title: "SecureReview AI",
     description:
-      "An AI-powered platform being developed to help teams review code security and quality and manage technical debt.",
+      "An in-progress code review platform that scans GitHub and GitLab branches and brings security and dependency findings into a review dashboard.",
     techStack: [
       "Next.js",
       "TypeScript",
@@ -32,29 +33,39 @@ export const projects: Project[] = [
       "OSV",
       "Docker",
     ],
-    githubUrl: "https://github.com/kisara579/secure-review-ai",
+    githubUrl: "https://github.com/Kisara579/secure-code-review-platform",
     status: "In Progress",
     featured: true,
     slug: "secure-review-ai",
     overview:
-      "A DevSecOps-focused platform intended to bring code security review, code quality analysis and technical debt management into one workflow.",
+      "An on-demand repository review workflow that queues scans and presents their progress and findings in a dashboard. Semgrep checks JavaScript security rules, while OSV checks npm dependencies in package-lock files.",
     focusAreas: [
-      "Automated secure code review",
-      "Vulnerability and dependency analysis",
-      "Code quality and technical debt management",
+      "Queue-based background scans using BullMQ and Redis",
+      "Semgrep static analysis and OSV dependency checks",
+      "Dashboard views for scan progress, findings and review history",
     ],
     verificationNote:
-      "This project is in progress. Planned platform capabilities are presented as goals, not as confirmed completed features.",
+      "The repository documents a working review workflow; the project remains in progress and integrations require configuration.",
   },
   {
     index: "02",
     category: "Security Tool",
     title: "Smart Password Analyzer",
     description:
-      "A password analysis project that checks strength and highlights security risks.",
-    techStack: ["React", "TypeScript", "Tailwind CSS"],
+      "A client-side password analyzer that scores strength, flags common weaknesses and estimates brute-force crack time.",
+    techStack: ["React", "TypeScript", "Chakra UI", "Vite"],
     githubUrl: "https://github.com/kisara579/smart-password-risk-analyzer",
     status: "Completed",
+    slug: "smart-password-risk-analyzer",
+    overview:
+      "A small interactive tool that evaluates a password against length, character variety, repetition, sequential patterns and a short common-password list, then reports a score and risk category.",
+    focusAreas: [
+      "Rule-based strength scoring with Low, Medium and High risk labels",
+      "Detection of missing character classes, repeated characters, sequences and common passwords",
+      "Immediate feedback with identified issues and an estimated crack time",
+    ],
+    verificationNote:
+      "The crack-time figure is a simplified estimate based on character-set size and an assumed one billion guesses per second; it is not a guarantee of real-world cracking time.",
   },
   {
     index: "03",
@@ -68,6 +79,7 @@ export const projects: Project[] = [
       "React",
       "Vite",
       "React Router",
+      "Chart.js",
       "Scikit-learn",
       "XGBoost",
       "Pandas",
@@ -76,41 +88,36 @@ export const projects: Project[] = [
     status: "Completed",
     slug: "birth-cohort-study",
     overview:
-      "A research-oriented study investigating machine-learning methods for maternal and birth outcome prediction, including low birth weight and preterm delivery.",
+      "A maternal and neonatal risk-prediction project with low birth weight and preterm delivery outcome flows, a React dashboard, and a FastAPI inference service.",
+    contributionSummary:
+      "My contributions covered the low birth weight (LBW) and preterm delivery (PD) research tracks, along with implementing the dashboard that brings outcome selection, prediction, results and model metrics into one workflow.",
     focusAreas: [
-      "Low birth weight classification research",
-      "Preterm delivery prediction research",
+      "Research and model evaluation for low birth weight and preterm delivery outcomes",
+      "Dashboard overview for selecting available prediction outcomes",
+      "Prediction forms, result presentation and model-metrics views",
       "Model comparison using XGBoost, Random Forest, Logistic Regression and Linear SVM",
-      "Data analysis and model evaluation",
-      "Research dashboard contributions",
     ],
     verificationNote:
-      "No model scores or clinical conclusions are stated here because verified evaluation results were not provided.",
+      "This is a research prototype, not a clinical diagnostic tool. No model scores or clinical conclusions are stated here.",
   },
   {
     index: "04",
     category: "Network Programming",
     title: "TCP/UDP Chat Application",
     description:
-      "A networking project exploring chat communication using TCP and UDP.",
+      "A desktop group chat with a threaded server and switchable TCP and UDP messaging.",
     techStack: ["Python", "Socket Programming", "CustomTkinter"],
-    githubUrl: "https://github.com/kisara579/tcp-udp-chat",
+    githubUrl: "https://github.com/Kisara579/Socket_Programming_Project",
     status: "Completed",
     slug: "tcp-udp-chat",
     overview:
-      "A computer networking project centered on a chat application using TCP and UDP communication.",
-    focusAreas: ["TCP communication", "UDP communication"],
+      "A client-server chat application that demonstrates reliable TCP streams and connectionless UDP datagrams through a CustomTkinter desktop interface.",
+    focusAreas: [
+      "Threaded TCP server supporting multiple connected clients",
+      "UDP message broadcast to registered client addresses",
+      "Client interface for switching protocols, displaying message status and receiving messages in background listeners",
+    ],
     verificationNote:
-      "More specific behavior and implementation details are omitted until verified against the project source.",
-  },
-  {
-    index: "05",
-    category: "Mobile App",
-    title: "Smart Notes App",
-    description:
-      "A notes application project built with Flutter and Dart.",
-    techStack: ["Flutter", "Dart"],
-    githubUrl: "https://github.com/Kisara579/secure_notes_app",
-    status: "Completed",
+      "Educational prototype: messages are unencrypted and the application does not implement user authentication.",
   },
 ];
