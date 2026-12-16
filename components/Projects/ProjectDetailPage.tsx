@@ -1,105 +1,15 @@
-import { useEffect } from "react";
+"use client";
+
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
+import type { Project } from "../../data/projects";
 import { projects } from "../../data/projects";
 import Navbar from "../Navbar/Navbar";
 
 type ProjectDetailPageProps = {
-  slug: string;
+  project: Project;
 };
 
-function ProjectDetailPage({ slug }: ProjectDetailPageProps) {
-  const project = projects.find((item) => item.slug === slug);
-
-  useEffect(() => {
-    if (!project) return;
-    const previousTitle = document.title;
-    const description = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]',
-    );
-    const canonical = document.querySelector<HTMLLinkElement>(
-      'link[rel="canonical"]',
-    );
-    const openGraphTitle = document.querySelector<HTMLMetaElement>(
-      'meta[property="og:title"]',
-    );
-    const openGraphDescription = document.querySelector<HTMLMetaElement>(
-      'meta[property="og:description"]',
-    );
-    const openGraphUrl = document.querySelector<HTMLMetaElement>(
-      'meta[property="og:url"]',
-    );
-    const twitterTitle = document.querySelector<HTMLMetaElement>(
-      'meta[name="twitter:title"]',
-    );
-    const twitterDescription = document.querySelector<HTMLMetaElement>(
-      'meta[name="twitter:description"]',
-    );
-    const previousDescription = description?.content;
-    const previousCanonical = canonical?.href;
-    const previousOpenGraphTitle = openGraphTitle?.content;
-    const previousOpenGraphDescription = openGraphDescription?.content;
-    const previousOpenGraphUrl = openGraphUrl?.content;
-    const previousTwitterTitle = twitterTitle?.content;
-    const previousTwitterDescription = twitterDescription?.content;
-
-    document.title = `${project.title} | Kisara Beddawala`;
-    if (description) description.content = project.description;
-    if (canonical) canonical.href = `https://kisara.work/projects/${project.slug}`;
-    if (openGraphTitle) openGraphTitle.content = `${project.title} | Kisara Beddawala`;
-    if (openGraphDescription) openGraphDescription.content = project.description;
-    if (openGraphUrl) {
-      openGraphUrl.content = `https://kisara.work/projects/${project.slug}`;
-    }
-    if (twitterTitle) twitterTitle.content = `${project.title} | Kisara Beddawala`;
-    if (twitterDescription) twitterDescription.content = project.description;
-
-    return () => {
-      document.title = previousTitle;
-      if (description && previousDescription) {
-        description.content = previousDescription;
-      }
-      if (canonical && previousCanonical) canonical.href = previousCanonical;
-      if (openGraphTitle && previousOpenGraphTitle) {
-        openGraphTitle.content = previousOpenGraphTitle;
-      }
-      if (openGraphDescription && previousOpenGraphDescription) {
-        openGraphDescription.content = previousOpenGraphDescription;
-      }
-      if (openGraphUrl && previousOpenGraphUrl) {
-        openGraphUrl.content = previousOpenGraphUrl;
-      }
-      if (twitterTitle && previousTwitterTitle) {
-        twitterTitle.content = previousTwitterTitle;
-      }
-      if (twitterDescription && previousTwitterDescription) {
-        twitterDescription.content = previousTwitterDescription;
-      }
-    };
-  }, [project]);
-
-  if (!project) {
-    return (
-      <div className="min-h-screen bg-minimal-bg text-minimal-text">
-        <Navbar />
-        <main className="mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-5 pt-24 sm:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-accent-ink">
-            Project not found
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold sm:text-6xl">
-            This case study is unavailable.
-          </h1>
-          <a
-            href="/#projects"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-minimal-accent-ink"
-          >
-            <FiArrowLeft aria-hidden="true" />
-            Return to selected projects
-          </a>
-        </main>
-      </div>
-    );
-  }
-
+function ProjectDetailPage({ project }: ProjectDetailPageProps) {
   const contributions =
     project.slug === "birth-cohort-study"
       ? [

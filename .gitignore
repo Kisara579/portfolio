@@ -11,6 +11,9 @@ lerna-debug.log*
 node_modules/
 
 # Build outputs
+.next/
+out/
+build/
 dist/
 dist-ssr/
 
@@ -36,6 +39,3 @@ dist-ssr/
 
 # TypeScript
 *.tsbuildinfo
-
-# Vite cache
-.vite
