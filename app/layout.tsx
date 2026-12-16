@@ -7,7 +7,7 @@ const siteUrl = "https://www.kisara.work";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Kisara Beddawala | Software Engineering & Cybersecurity",
+    default: "Kisara Beddawala",
     template: "%s | Kisara Beddawala",
   },
   description:
