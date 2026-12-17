@@ -360,7 +360,7 @@ textarea:focus-visible {
     transform: translateY(0.16em);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-160px);
     opacity: 1;
     transform: translateY(0);
   }

@@ -1,4 +1,5 @@
 import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import TextScatter from "../motion/TextScatter";
 
 const quickLinks = [
   {
@@ -31,9 +32,39 @@ function Hero() {
             Undergraduate
           </p>
 
-          <h1 className="mt-6 font-display text-[3.4rem] font-semibold leading-[0.9] tracking-[-0.065em] text-minimal-text sm:text-7xl lg:text-[5.6rem]">
-            <span className="hero-title-line">Kisara</span>
-            <span className="hero-title-line">Beddawala</span>
+          <h1 className="mt-6 font-display text-[clamp(2.75rem,8vw,4rem)] font-bold leading-[1.05] tracking-[-0.04em] text-minimal-text">
+            <span className="hero-title-line">
+              <TextScatter
+                text="Kisara"
+                velocity={200}
+                rotation={90}
+                scale={1}
+                returnAfter={1}
+                duration={2}
+                bounce={0.7}
+                shadow={0.5}
+                tint
+                clickBurst
+                interactive
+                colors={["#F06432", "#C84D20", "#A83B16"]}
+              />
+            </span>
+            <span className="hero-title-line">
+              <TextScatter
+                text="Beddawala"
+                velocity={200}
+                rotation={90}
+                scale={1}
+                returnAfter={1}
+                duration={2}
+                bounce={0.7}
+                shadow={0.5}
+                tint
+                clickBurst
+                interactive
+                colors={["#F06432", "#C84D20", "#A83B16"]}
+              />
+            </span>
           </h1>
 
           <p className="mt-7 max-w-2xl font-display text-xl leading-snug tracking-[-0.025em] text-minimal-text sm:text-2xl">
