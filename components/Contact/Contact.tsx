@@ -5,7 +5,6 @@ import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import SectionHeader from "../SectionHeader";
 
 const EMAIL = "kisarabeddawala@gmail.com";
-const FORMSPREE_ENDPOINT = process.env.FORMSPREE_ENDPOINT;
 
 const socialLinks = [
   {
@@ -52,14 +51,9 @@ function Contact() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!FORMSPREE_ENDPOINT) {
-      setStatus("error");
-      return;
-    }
-
     setStatus("sending");
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           Accept: "application/json",
@@ -276,9 +270,7 @@ function Contact() {
                   )}
                   {status === "error" && (
                     <p role="alert" className="text-xs text-red-500">
-                      {FORMSPREE_ENDPOINT
-                        ? "Couldn't send your message. Please try again or email "
-                        : "The contact form isn't configured yet. Please email "}
+                      Couldn't send your message. Please try again or email{" "}
                       <a className="underline" href={`mailto:${EMAIL}`}>
                         {EMAIL}
                       </a>
