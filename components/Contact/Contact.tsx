@@ -5,6 +5,7 @@ import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import SectionHeader from "../SectionHeader";
 
 const EMAIL = "kisarabeddawala@gmail.com";
+const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
 
 const socialLinks = [
   {
@@ -26,7 +27,7 @@ function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -47,17 +48,40 @@ function Contact() {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
-    );
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-    setName("");
-    setEmail("");
-    setMessage("");
+    if (!FORMSPREE_ENDPOINT) {
+      setStatus("error");
+      return;
+    }
+
+    setStatus("sending");
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+
+      setStatus("success");
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -174,10 +198,11 @@ function Contact() {
                       id="contact-name"
                       type="text"
                       required
+                      disabled={status === "sending"}
                       value={name}
                       onChange={(e) => {
                         setName(e.target.value);
-                        if (submitted) setSubmitted(false);
+                        if (status !== "idle") setStatus("idle");
                       }}
                       placeholder="Your name"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-minimal-tint/40 focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/15 transition-all duration-200"
@@ -194,10 +219,11 @@ function Contact() {
                       id="contact-email"
                       type="email"
                       required
+                      disabled={status === "sending"}
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);
-                        if (submitted) setSubmitted(false);
+                        if (status !== "idle") setStatus("idle");
                       }}
                       placeholder="your@email.com"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-minimal-tint/40 focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/15 transition-all duration-200"
@@ -215,10 +241,11 @@ function Contact() {
                   <textarea
                     id="contact-message"
                     required
+                    disabled={status === "sending"}
                     value={message}
                     onChange={(e) => {
                       setMessage(e.target.value);
-                      if (submitted) setSubmitted(false);
+                      if (status !== "idle") setStatus("idle");
                     }}
                     placeholder="Tell me about your project or inquiry..."
                     rows={4}
@@ -229,15 +256,27 @@ function Contact() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-full bg-minimal-accent text-[#141414] text-sm font-semibold hover:bg-minimal-accent-dark transition-colors duration-200 self-start"
+                    disabled={status === "sending"}
+                    className="px-6 py-2.5 rounded-full bg-minimal-accent text-[#141414] text-sm font-semibold hover:bg-minimal-accent-dark disabled:cursor-not-allowed disabled:opacity-70 transition-colors duration-200 self-start"
                   >
-                    Send Message
+                    {status === "sending" ? "Sending..." : "Send Message"}
                   </button>
 
-                  {submitted && (
+                  {status === "success" && (
                     <p role="status" className="text-xs text-minimal-accent-ink flex items-center gap-1.5">
                       <FiCheck className="w-3.5 h-3.5 shrink-0" />
-                      <span>Mail draft opened for {EMAIL}</span>
+                      <span>Your message was sent. Thanks for reaching out!</span>
+                    </p>
+                  )}
+                  {status === "error" && (
+                    <p role="alert" className="text-xs text-red-500">
+                      {FORMSPREE_ENDPOINT
+                        ? "Couldn't send your message. Please try again or email "
+                        : "The contact form isn't configured yet. Please email "}
+                      <a className="underline" href={`mailto:${EMAIL}`}>
+                        {EMAIL}
+                      </a>
+                      .
                     </p>
                   )}
                 </div>
