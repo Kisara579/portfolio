@@ -26,12 +26,12 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot(): ThemeMode {
-  if (typeof document === "undefined") return "dark";
-  return document.documentElement.classList.contains("light") ? "light" : "dark";
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function getServerSnapshot(): ThemeMode {
-  return "dark";
+  return "light";
 }
 
 function applyThemeToDom(next: ThemeMode) {
