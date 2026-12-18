@@ -5,7 +5,7 @@ import { useScrollAnimation } from "../../hooks/useScrollAnimation";
 import SectionHeader from "../SectionHeader";
 
 const EMAIL = "kisarabeddawala@gmail.com";
-const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
+const FORMSPREE_ENDPOINT = process.env.FORMSPREE_ENDPOINT;
 
 const socialLinks = [
   {
@@ -27,7 +27,9 @@ function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -180,7 +182,6 @@ function Contact() {
               <p className="px-1 pt-2 text-sm text-minimal-text-muted">
                 Based in Sri Lanka
               </p>
-
             </div>
 
             {/* Contact form */}
@@ -263,9 +264,14 @@ function Contact() {
                   </button>
 
                   {status === "success" && (
-                    <p role="status" className="text-xs text-minimal-accent-ink flex items-center gap-1.5">
+                    <p
+                      role="status"
+                      className="text-xs text-minimal-accent-ink flex items-center gap-1.5"
+                    >
                       <FiCheck className="w-3.5 h-3.5 shrink-0" />
-                      <span>Your message was sent. Thanks for reaching out!</span>
+                      <span>
+                        Your message was sent. Thanks for reaching out!
+                      </span>
                     </p>
                   )}
                   {status === "error" && (
