@@ -83,7 +83,7 @@ function Skills() {
             {skillCategories.map((category) => (
               <div
                 key={category.title}
-                className={`skill-card p-6 rounded-2xl bg-white border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex flex-col ${
+                className={`skill-card p-6 rounded-2xl bg-minimal-surface border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex flex-col ${
                   category.wide ? "sm:col-span-2" : ""
                 }`}
               >
@@ -133,7 +133,7 @@ function Skills() {
                   {category.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="text-xs px-2.5 py-0.5 rounded-full bg-minimal-accent-light text-minimal-accent-ink border border-minimal-accent-soft/60"
+                      className="text-xs px-2.5 py-0.5 rounded-full bg-minimal-accent-light text-minimal-accent-ink border border-minimal-accent-soft/60 dark:bg-minimal-tint dark:text-minimal-text-secondary dark:border-minimal-border"
                     >
                       {tool}
                     </span>

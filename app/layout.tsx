@@ -48,8 +48,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F6F2",
+  themeColor: "#0A0A0A",
 };
+
+const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");var r=document.documentElement;if(t==="light"){r.classList.remove("dark");r.classList.add("light");}else{r.classList.remove("light");r.classList.add("dark");}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -57,8 +59,9 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

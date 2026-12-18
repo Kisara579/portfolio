@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { FiDownload, FiGithub, FiMenu, FiX } from "react-icons/fi";
+import { FiDownload, FiGithub, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { useTheme } from "../../hooks/useTheme";
 
 const navItems = [
   { index: "00", label: "Home", id: "home" },
@@ -14,6 +15,7 @@ const navItems = [
 ];
 
 function Navbar() {
+  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -115,7 +117,7 @@ function Navbar() {
           aria-modal={menuOpen || undefined}
           aria-label="Mobile navigation"
           id="mobile-navigation"
-          className="mobile-menu-panel mt-20 mx-auto w-[calc(100%-32px)] max-w-sm rounded-2xl bg-white border border-minimal-border p-2 shadow-nav"
+          className="mobile-menu-panel mt-20 mx-auto w-[calc(100%-32px)] max-w-sm rounded-2xl bg-minimal-surface border border-minimal-border p-2 shadow-nav"
           onClick={(e) => e.stopPropagation()}
         >
           {navItems.map(({ index, label, id }, itemIndex) => (
@@ -139,7 +141,7 @@ function Navbar() {
             href="/Kisara_Beddawala_CV.pdf"
             download="Kisara_Beddawala_CV.pdf"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-minimal-accent text-minimal-text text-sm font-medium"
+            className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-minimal-accent text-[#141414] text-sm font-semibold"
           >
             <FiDownload className="w-4 h-4" />
             Download CV
@@ -152,7 +154,7 @@ function Navbar() {
         aria-label="Primary navigation"
         className={`relative z-50 max-w-[1400px] mx-auto px-5 py-2.5 flex justify-between items-center rounded-full transition-all duration-300 pointer-events-auto ${
           scrolled
-            ? "bg-white/85 backdrop-blur-md border border-minimal-border shadow-nav"
+            ? "bg-minimal-surface/85 backdrop-blur-md border border-minimal-border shadow-nav"
             : "bg-transparent border border-transparent"
         }`}
       >
@@ -165,18 +167,29 @@ function Navbar() {
           kisara<span className="text-minimal-accent-ink">.</span>
         </a>
 
-        {/* Mobile menu button */}
-        <button
-          ref={menuTriggerRef}
-          type="button"
-          className="2xl:hidden text-minimal-text p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-        >
-          {menuOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
-        </button>
+        {/* Mobile controls */}
+        <div className="2xl:hidden flex items-center gap-1">
+          <button
+            type="button"
+            onClick={(e) => toggleTheme(e)}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="text-minimal-text-secondary hover:text-minimal-accent-ink p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
+          >
+            <FiSun className="w-4 h-4 hidden dark:block transition-transform duration-300 hover:rotate-45" aria-hidden="true" />
+            <FiMoon className="w-4 h-4 block dark:hidden transition-transform duration-300 hover:-rotate-12" aria-hidden="true" />
+          </button>
+          <button
+            ref={menuTriggerRef}
+            type="button"
+            className="text-minimal-text p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {menuOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
+          </button>
+        </div>
 
         {/* Desktop nav */}
         <div className="hidden 2xl:flex items-center gap-1">
@@ -219,6 +232,17 @@ function Navbar() {
           >
             <FiGithub className="w-4 h-4" />
           </a>
+
+          <button
+            type="button"
+            onClick={(e) => toggleTheme(e)}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="p-2 rounded-full text-minimal-text-secondary hover:text-minimal-accent-ink hover:bg-minimal-accent-light/60 transition-colors duration-200"
+          >
+            <FiSun className="w-4 h-4 hidden dark:block transition-transform duration-300 hover:rotate-45" aria-hidden="true" />
+            <FiMoon className="w-4 h-4 block dark:hidden transition-transform duration-300 hover:-rotate-12" aria-hidden="true" />
+          </button>
         </div>
       </nav>
     </header>

@@ -1,4 +1,9 @@
+"use client";
+
 import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { useTheme } from "../../hooks/useTheme";
+import SpectralTilesBackground from "../SpectralTilesBackground";
+import TextScatter from "../motion/TextScatter";
 
 const quickLinks = [
   {
@@ -18,12 +23,29 @@ const quickLinks = [
   },
 ];
 
-function Hero() {
+type HeroProps = {
+  enableTextScatter?: boolean;
+};
+
+function Hero({ enableTextScatter = false }: HeroProps) {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   return (
     <section
       id="home"
       className="hero-section relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:pb-20"
     >
+      <SpectralTilesBackground
+        color={isDark ? "#222730" : "#D6D1C6"}
+        glowColor="#F06432"
+        backgroundColor={isDark ? "#0A0A0A" : "#F7F6F2"}
+        lightIntensity={isDark ? 1.05 : 1.15}
+        edgeGlow={isDark ? 1.0 : 1.25}
+        rim={isDark ? 1.0 : 1.2}
+        fog={isDark ? 0.72 : 0.65}
+        className="absolute inset-0 z-0 h-full w-full"
+      />
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="hero-copy lg:col-span-7">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-minimal-accent-ink">
@@ -31,9 +53,41 @@ function Hero() {
             Undergraduate
           </p>
 
-          <h1 className="mt-6 font-display text-[3.4rem] font-semibold leading-[0.9] tracking-[-0.065em] text-minimal-text sm:text-7xl lg:text-[5.6rem]">
-            <span className="hero-title-line">Kisara</span>
-            <span className="hero-title-line">Beddawala</span>
+          <h1 className="mt-6 font-display text-[clamp(2.75rem,8vw,4rem)] font-bold leading-[1.05] tracking-[-0.04em] text-minimal-text">
+            <span className="hero-title-line">
+              <TextScatter
+                text="Kisara"
+                velocity={200}
+                rotation={90}
+                scale={1}
+                returnAfter={1}
+                duration={2}
+                bounce={0.7}
+                shadow={0.5}
+                tint
+                hoverScatter={enableTextScatter}
+                clickBurst={enableTextScatter}
+                interactive={enableTextScatter}
+                colors={["#F06432", "#FF8A5C", "#D95324"]}
+              />
+            </span>
+            <span className="hero-title-line">
+              <TextScatter
+                text="Beddawala"
+                velocity={200}
+                rotation={90}
+                scale={1}
+                returnAfter={1}
+                duration={2}
+                bounce={0.7}
+                shadow={0.5}
+                tint
+                hoverScatter={enableTextScatter}
+                clickBurst={enableTextScatter}
+                interactive={enableTextScatter}
+                colors={["#F06432", "#FF8A5C", "#D95324"]}
+              />
+            </span>
           </h1>
 
           <p className="mt-7 max-w-2xl font-display text-xl leading-snug tracking-[-0.025em] text-minimal-text sm:text-2xl">
@@ -49,7 +103,7 @@ function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#projects"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-minimal-accent px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:bg-minimal-accent-dark motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-card"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-minimal-accent px-6 py-3 text-sm font-semibold text-[#141414] transition-all hover:bg-minimal-accent-dark motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-card"
             >
               Explore my work
               <FiArrowRight
@@ -59,14 +113,14 @@ function Hero() {
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-minimal-surface px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
             >
               Contact me
             </a>
             <a
               href="/Kisara_Beddawala_CV.pdf"
               download="Kisara_Beddawala_CV.pdf"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-white px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-minimal-border bg-minimal-surface px-6 py-3 text-sm font-medium text-minimal-text transition-all hover:border-minimal-accent-soft hover:bg-minimal-accent-light/50 motion-safe:hover:-translate-y-0.5"
             >
               <FiDownload aria-hidden="true" className="h-4 w-4" />
               Download CV

@@ -14,15 +14,15 @@ import Volunteering from "./Volunteering/Volunteering";
 
 function App() {
   return (
-    <div className="min-h-screen bg-minimal-bg text-minimal-text">
+    <div className="relative min-h-screen bg-minimal-bg text-minimal-text">
       <a
         href="#main-content"
-        className="sr-only z-[60] rounded bg-white px-4 py-2 text-minimal-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[60] rounded bg-minimal-surface px-4 py-2 text-minimal-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" className="relative z-10">
         <Hero />
         <About />
         <Skills />
@@ -35,9 +35,11 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-minimal-border bg-minimal-bg">
+      <footer className="relative z-10 border-t border-minimal-border bg-minimal-bg">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-xs text-minimal-text-muted sm:flex-row sm:px-8">
-          <p>© {new Date().getFullYear()} Kisara Beddawala. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Kisara Beddawala. All rights reserved.
+          </p>
           <a
             href="/#home"
             className="inline-flex items-center gap-1.5 text-minimal-text-secondary hover:text-minimal-accent-ink transition-colors duration-200"

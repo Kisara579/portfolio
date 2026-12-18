@@ -28,7 +28,7 @@ function ProjectCard({
 }: ProjectCardProps) {
   return (
     <article
-      className={`project-card group p-6 sm:p-7 rounded-2xl bg-minimal-bg/60 border border-minimal-border shadow-card hover:bg-white hover:border-minimal-border-hover hover:shadow-card-hover motion-safe:hover:-translate-y-0.5 transition-all duration-200 flex flex-col ${
+      className={`project-card group p-6 sm:p-7 rounded-2xl bg-minimal-bg/70 border border-minimal-border shadow-card hover:bg-minimal-tint/50 hover:border-minimal-border-hover hover:shadow-card-hover motion-safe:hover:-translate-y-0.5 transition-all duration-200 flex flex-col ${
         featured ? "sm:col-span-2" : ""
       }`}
     >
@@ -79,7 +79,7 @@ function ProjectCard({
           {techStack.map((tech) => (
             <span
               key={tech}
-              className="text-xs px-2.5 py-1 rounded-full bg-white text-minimal-text-secondary border border-minimal-border"
+              className="text-xs px-2.5 py-1 rounded-full bg-minimal-surface text-minimal-text-secondary border border-minimal-border"
             >
               {tech}
             </span>
