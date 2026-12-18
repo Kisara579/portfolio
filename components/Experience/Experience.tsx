@@ -16,7 +16,7 @@ function Experience() {
   return (
     <section
       id="experience"
-      className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-white py-20 sm:py-24"
+      className="w-full scroll-mt-24 border-t border-minimal-border/70 bg-minimal-surface py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div ref={elementRef} className={`fade-in ${isVisible ? "visible" : ""}`}>

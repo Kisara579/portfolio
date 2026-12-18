@@ -15,7 +15,7 @@ function ProjectDetailPage({ project }: ProjectDetailPageProps) {
     <div className="min-h-screen bg-minimal-bg text-minimal-text">
       <a
         href="#project-content"
-        className="sr-only z-[60] rounded bg-white px-4 py-2 text-minimal-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[60] rounded bg-minimal-surface px-4 py-2 text-minimal-text focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to project
       </a>
@@ -56,7 +56,7 @@ function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             </div>
           </header>
 
-          <div className="my-10 grid min-h-56 items-center gap-8 overflow-hidden border border-minimal-border bg-white px-6 py-8 sm:px-10 md:grid-cols-12">
+          <div className="my-10 grid min-h-56 items-center gap-8 overflow-hidden border border-minimal-border bg-minimal-surface px-6 py-8 sm:px-10 md:grid-cols-12">
             <div className="md:col-span-5">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-text-muted">
                 Project note <span className="px-2 text-minimal-border">/</span>
@@ -80,7 +80,7 @@ function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           </div>
 
           {project.contributionSummary && (
-            <section className="mb-12 border-l-2 border-minimal-accent bg-white px-6 py-5">
+            <section className="mb-12 border-l-2 border-minimal-accent bg-minimal-surface px-6 py-5">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-minimal-accent-ink">
                 My contribution
               </p>
@@ -115,7 +115,7 @@ function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 {project.techStack.map((technology) => (
                   <span
                     key={technology}
-                    className="border border-minimal-border bg-white px-3 py-1.5 text-sm text-minimal-text-secondary"
+                    className="border border-minimal-border bg-minimal-surface px-3 py-1.5 text-sm text-minimal-text-secondary"
                   >
                     {technology}
                   </span>

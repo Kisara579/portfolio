@@ -89,7 +89,7 @@ function Contact() {
               }`}
             >
               {/* Email card with copy */}
-              <div className="p-4 rounded-2xl bg-white border border-minimal-border shadow-card flex items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-minimal-surface border border-minimal-border shadow-card flex items-center justify-between gap-3">
                 <a
                   href={`mailto:${EMAIL}`}
                   className="flex items-center gap-3 min-w-0 group"
@@ -135,7 +135,7 @@ function Contact() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-4 rounded-2xl bg-white border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex items-center justify-between gap-3 group"
+                  className="p-4 rounded-2xl bg-minimal-surface border border-minimal-border shadow-card hover:border-minimal-border-hover hover:shadow-card-hover transition-all duration-200 flex items-center justify-between gap-3 group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-minimal-accent-light border border-minimal-accent-soft/70 text-minimal-accent-ink flex items-center justify-center shrink-0">
@@ -160,7 +160,7 @@ function Contact() {
             </div>
 
             {/* Contact form */}
-            <div className="md:col-span-7 p-6 sm:p-7 rounded-2xl bg-white border border-minimal-border shadow-card">
+            <div className="md:col-span-7 p-6 sm:p-7 rounded-2xl bg-minimal-surface border border-minimal-border shadow-card">
               <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -180,7 +180,7 @@ function Contact() {
                         if (submitted) setSubmitted(false);
                       }}
                       placeholder="Your name"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-white focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/10 transition-all duration-200"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-minimal-tint/40 focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/15 transition-all duration-200"
                     />
                   </div>
                   <div>
@@ -200,7 +200,7 @@ function Contact() {
                         if (submitted) setSubmitted(false);
                       }}
                       placeholder="your@email.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-white focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/10 transition-all duration-200"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-minimal-tint/40 focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/15 transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -222,14 +222,14 @@ function Contact() {
                     }}
                     placeholder="Tell me about your project or inquiry..."
                     rows={4}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-white focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/10 transition-all duration-200 resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-minimal-bg border border-minimal-border text-minimal-text text-sm placeholder:text-minimal-text-muted/70 focus:outline-none focus:bg-minimal-tint/40 focus:border-minimal-accent focus:ring-2 focus:ring-minimal-accent/15 transition-all duration-200 resize-none"
                   />
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-full bg-minimal-accent text-minimal-text text-sm font-medium hover:bg-minimal-accent-dark transition-colors duration-200 self-start"
+                    className="px-6 py-2.5 rounded-full bg-minimal-accent text-[#141414] text-sm font-semibold hover:bg-minimal-accent-dark transition-colors duration-200 self-start"
                   >
                     Send Message
                   </button>
