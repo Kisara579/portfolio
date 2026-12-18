@@ -5,8 +5,12 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
 } from "react";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export type SpectralTilesRef = {
   replay: () => void;
@@ -715,6 +719,103 @@ export const SpectralTilesBackground = forwardRef<
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const replayFnRef = useRef<(() => void) | null>(null);
+  const redrawNowRef = useRef<(() => void) | null>(null);
+  const livePropsRef = useRef({
+    color,
+    glowColor,
+    backgroundColor,
+    gap,
+    thickness,
+    radius,
+    bevel,
+    density,
+    scatter,
+    heightVariance,
+    angle,
+    tilt,
+    perspective,
+    zoom,
+    lights,
+    lightIntensity,
+    lightSize,
+    edgeGlow,
+    rim,
+    frost,
+    grain,
+    fog,
+    speed,
+    interactive,
+    lift,
+    lean,
+    ripple,
+    intro,
+    seed,
+  });
+
+  useIsomorphicLayoutEffect(() => {
+    livePropsRef.current = {
+      color,
+      glowColor,
+      backgroundColor,
+      gap,
+      thickness,
+      radius,
+      bevel,
+      density,
+      scatter,
+      heightVariance,
+      angle,
+      tilt,
+      perspective,
+      zoom,
+      lights,
+      lightIntensity,
+      lightSize,
+      edgeGlow,
+      rim,
+      frost,
+      grain,
+      fog,
+      speed,
+      interactive,
+      lift,
+      lean,
+      ripple,
+      intro,
+      seed,
+    };
+    redrawNowRef.current?.();
+  }, [
+    angle,
+    backgroundColor,
+    bevel,
+    color,
+    density,
+    edgeGlow,
+    fog,
+    frost,
+    gap,
+    glowColor,
+    grain,
+    heightVariance,
+    interactive,
+    intro,
+    lean,
+    lift,
+    lightIntensity,
+    lightSize,
+    lights,
+    perspective,
+    radius,
+    rim,
+    ripple,
+    scatter,
+    seed,
+    speed,
+    thickness,
+    tilt,
+    zoom,
+  ]);
 
   useImperativeHandle(
     ref,
@@ -734,7 +835,7 @@ export const SpectralTilesBackground = forwardRef<
       alpha: false,
       antialias: true,
       powerPreference: "high-performance",
-      preserveDrawingBuffer: false,
+      preserveDrawingBuffer: true,
     });
     if (!gl) return;
 
@@ -847,13 +948,6 @@ export const SpectralTilesBackground = forwardRef<
       uStateTex: gl.getUniformLocation(program, "uStateTex"),
     };
 
-    const glassRgb = hexToRgb01(color, [0.918, 0.91, 0.882]);
-    const glowRgb = hexToRgb01(glowColor, [0.941, 0.392, 0.196]);
-    const bgRgb = hexToRgb01(backgroundColor, [0.969, 0.965, 0.949]);
-    const isLightBg = rgbLuma(bgRgb) > 0.5 ? 1 : 0;
-    const lightPalette = buildLightPalette(glassRgb, glowRgb, isLightBg > 0.5);
-    const lightCount = clamp(Math.round(lights), 1, 4);
-
     const reducedMotionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
@@ -865,13 +959,21 @@ export const SpectralTilesBackground = forwardRef<
     let width = 1;
     let height = 1;
     let aspect = 1;
-    let cam = computeCameraBasis(angle, tilt, perspective, zoom, gridSize, 1);
+    const initProps = livePropsRef.current;
+    let cam = computeCameraBasis(
+      initProps.angle,
+      initProps.tilt,
+      initProps.perspective,
+      initProps.zoom,
+      gridSize,
+      1,
+    );
 
     let rafId = 0;
     let isInView = true;
     let lastTime = performance.now();
     let elapsedTime = 0;
-    let introTime = intro && !prefersReducedMotion ? 0 : 10;
+    let introTime = initProps.intro && !prefersReducedMotion ? 0 : 10;
 
     let pointerInside = false;
     let pointerStrength = 0;
@@ -891,17 +993,49 @@ export const SpectralTilesBackground = forwardRef<
       canvas.width = width;
       canvas.height = height;
       gl.viewport(0, 0, width, height);
-      cam = computeCameraBasis(angle, tilt, perspective, zoom, gridSize, aspect);
+      const p = livePropsRef.current;
+      cam = computeCameraBasis(
+        p.angle,
+        p.tilt,
+        p.perspective,
+        p.zoom,
+        gridSize,
+        aspect,
+      );
     };
 
     const updateSimulationAndDraw = (dt: number) => {
+      const props = livePropsRef.current;
+      const glassRgb = hexToRgb01(props.color, [0.918, 0.91, 0.882]);
+      const glowRgb = hexToRgb01(props.glowColor, [0.941, 0.392, 0.196]);
+      const bgRgb = hexToRgb01(props.backgroundColor, [0.969, 0.965, 0.949]);
+      const isLightBg = rgbLuma(bgRgb) > 0.5 ? 1 : 0;
+      const lightPalette = buildLightPalette(
+        glassRgb,
+        glowRgb,
+        isLightBg > 0.5,
+      );
+      const lightCount = clamp(Math.round(props.lights), 1, 4);
+
+      cam = computeCameraBasis(
+        props.angle,
+        props.tilt,
+        props.perspective,
+        props.zoom,
+        gridSize,
+        aspect,
+      );
+
       if (!prefersReducedMotion) {
-        elapsedTime += dt * speed;
+        elapsedTime += dt * props.speed;
         introTime += dt;
       }
 
       const activeHover =
-        pointerInside && interactive && supportsHover && !prefersReducedMotion;
+        pointerInside &&
+        props.interactive &&
+        supportsHover &&
+        !prefersReducedMotion;
       if (activeHover) {
         const follow = 1 - Math.exp(-12 * dt);
         smoothWorldX += (targetWorldX - smoothWorldX) * follow;
@@ -935,7 +1069,7 @@ export const SpectralTilesBackground = forwardRef<
           // Front-to-back intro timing
           let introLiftOffset = 0;
           let introVis = 1;
-          if (intro && !prefersReducedMotion && introTime < 1.8) {
+          if (props.intro && !prefersReducedMotion && introTime < 1.8) {
             const depthScore = tx * cam.dir[0] + tz * cam.dir[2];
             const frontToBack = clamp(
               (maxDepth - depthScore) / (2 * maxDepth),
@@ -955,7 +1089,7 @@ export const SpectralTilesBackground = forwardRef<
 
           if (
             pointerInside &&
-            interactive &&
+            props.interactive &&
             supportsHover &&
             !prefersReducedMotion
           ) {
@@ -965,16 +1099,16 @@ export const SpectralTilesBackground = forwardRef<
             if (dist < hoverRadius) {
               const norm = 1 - dist / hoverRadius;
               const swell = Math.pow(norm, 1.55);
-              targetLift += swell * 0.16 * lift;
+              targetLift += swell * 0.16 * props.lift;
 
               const dirLen = Math.max(dist, 0.35);
-              const leanStrength = swell * 0.68 * lean;
+              const leanStrength = swell * 0.68 * props.lean;
               targetLeanX += (dx / dirLen) * leanStrength;
               targetLeanZ += (dz / dirLen) * leanStrength;
             }
           }
 
-          if (ripple && !prefersReducedMotion) {
+          if (props.ripple && !prefersReducedMotion) {
             for (const wave of ripples) {
               const dx = tx - wave.x;
               const dz = tz - wave.z;
@@ -984,13 +1118,13 @@ export const SpectralTilesBackground = forwardRef<
                 const crest =
                   Math.cos((band / wave.bandWidth) * (Math.PI * 0.5)) *
                   wave.alpha;
-                targetLift += crest * 0.18 * lift;
+                targetLift += crest * 0.18 * props.lift;
                 if (d > 0.1) {
                   const slope =
                     Math.sin(((d - wave.radius) / wave.bandWidth) * Math.PI) *
                     wave.alpha *
                     0.35 *
-                    lean;
+                    props.lean;
                   targetLeanX += (dx / d) * slope;
                   targetLeanZ += (dz / d) * slope;
                 }
@@ -1034,7 +1168,7 @@ export const SpectralTilesBackground = forwardRef<
       // Compute 4 drifting under-glass lights
       const orbit = gridSize * 0.28;
       const t = elapsedTime;
-      const s = seed * 1.37;
+      const s = props.seed * 1.37;
       const l0: [number, number, number, number] = [
         Math.sin(t * 0.43 + s) * orbit,
         Math.cos(t * 0.37 + s * 0.7) * orbit,
@@ -1061,7 +1195,7 @@ export const SpectralTilesBackground = forwardRef<
       ];
 
       const introFade =
-        intro && !prefersReducedMotion
+        props.intro && !prefersReducedMotion
           ? clamp(introTime / 0.85, 0, 1)
           : 1;
 
@@ -1087,24 +1221,24 @@ export const SpectralTilesBackground = forwardRef<
       gl.uniform1f(uniforms.uIsLightBg, isLightBg);
 
       gl.uniform1f(uniforms.uGrid, gridSize);
-      gl.uniform1f(uniforms.uGap, gap);
-      gl.uniform1f(uniforms.uThickness, thickness);
-      gl.uniform1f(uniforms.uRadius, radius);
-      gl.uniform1f(uniforms.uBevel, bevel);
-      gl.uniform1f(uniforms.uDensity, density);
-      gl.uniform1f(uniforms.uScatter, scatter);
-      gl.uniform1f(uniforms.uHeightVariance, heightVariance);
-      gl.uniform1f(uniforms.uSeed, seed);
+      gl.uniform1f(uniforms.uGap, props.gap);
+      gl.uniform1f(uniforms.uThickness, props.thickness);
+      gl.uniform1f(uniforms.uRadius, props.radius);
+      gl.uniform1f(uniforms.uBevel, props.bevel);
+      gl.uniform1f(uniforms.uDensity, props.density);
+      gl.uniform1f(uniforms.uScatter, props.scatter);
+      gl.uniform1f(uniforms.uHeightVariance, props.heightVariance);
+      gl.uniform1f(uniforms.uSeed, props.seed);
 
       gl.uniform1i(uniforms.uLightCount, lightCount);
-      gl.uniform1f(uniforms.uLightIntensity, lightIntensity);
-      gl.uniform1f(uniforms.uLightSize, lightSize);
-      gl.uniform1f(uniforms.uEdgeGlow, edgeGlow);
-      gl.uniform1f(uniforms.uRim, rim);
-      gl.uniform1f(uniforms.uFrost, frost);
-      gl.uniform1f(uniforms.uGrain, grain);
-      gl.uniform1f(uniforms.uFog, fog);
-      gl.uniform1f(uniforms.uLift, lift);
+      gl.uniform1f(uniforms.uLightIntensity, props.lightIntensity);
+      gl.uniform1f(uniforms.uLightSize, props.lightSize);
+      gl.uniform1f(uniforms.uEdgeGlow, props.edgeGlow);
+      gl.uniform1f(uniforms.uRim, props.rim);
+      gl.uniform1f(uniforms.uFrost, props.frost);
+      gl.uniform1f(uniforms.uGrain, props.grain);
+      gl.uniform1f(uniforms.uFog, props.fog);
+      gl.uniform1f(uniforms.uLift, props.lift);
       gl.uniform3f(uniforms.uPointer, smoothWorldX, smoothWorldZ, pointerStrength);
 
       gl.uniform4f(uniforms.uLight0, l0[0], l0[1], l0[2], l0[3]);
@@ -1118,6 +1252,10 @@ export const SpectralTilesBackground = forwardRef<
       gl.uniform1i(uniforms.uStateTex, 0);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+
+    redrawNowRef.current = () => {
+      updateSimulationAndDraw(0);
     };
 
     const tick = (now: number) => {
@@ -1148,7 +1286,7 @@ export const SpectralTilesBackground = forwardRef<
 
     const handlePointerMove = (e: PointerEvent) => {
       if (
-        !interactive ||
+        !livePropsRef.current.interactive ||
         prefersReducedMotion ||
         e.pointerType === "touch" ||
         !supportsHover
@@ -1180,7 +1318,7 @@ export const SpectralTilesBackground = forwardRef<
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      if (!ripple || prefersReducedMotion) return;
+      if (!livePropsRef.current.ripple || prefersReducedMotion) return;
       const rect = canvas.getBoundingClientRect();
       if (
         e.clientX < rect.left ||
@@ -1290,6 +1428,7 @@ export const SpectralTilesBackground = forwardRef<
 
     return () => {
       replayFnRef.current = null;
+      redrawNowRef.current = null;
       if (rafId) window.cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
       intersectionObserver?.disconnect();
@@ -1311,38 +1450,7 @@ export const SpectralTilesBackground = forwardRef<
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [
-    angle,
-    backgroundColor,
-    bevel,
-    color,
-    density,
-    edgeGlow,
-    fog,
-    frost,
-    gap,
-    glowColor,
-    grain,
-    grid,
-    heightVariance,
-    interactive,
-    intro,
-    lean,
-    lift,
-    lightIntensity,
-    lightSize,
-    lights,
-    perspective,
-    radius,
-    rim,
-    ripple,
-    scatter,
-    seed,
-    speed,
-    thickness,
-    tilt,
-    zoom,
-  ]);
+  }, [grid]);
 
   const hasPositionClass = /\b(fixed|absolute|relative|sticky)\b/.test(
     className,

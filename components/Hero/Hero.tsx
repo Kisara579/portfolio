@@ -23,7 +23,11 @@ const quickLinks = [
   },
 ];
 
-function Hero() {
+type HeroProps = {
+  enableTextScatter?: boolean;
+};
+
+function Hero({ enableTextScatter = false }: HeroProps) {
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
@@ -33,7 +37,7 @@ function Hero() {
       className="hero-section relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:pb-20"
     >
       <SpectralTilesBackground
-        color={isDark ? "#332C28" : "#D6D1C6"}
+        color={isDark ? "#222730" : "#D6D1C6"}
         glowColor="#F06432"
         backgroundColor={isDark ? "#0A0A0A" : "#F7F6F2"}
         lightIntensity={isDark ? 1.05 : 1.15}
@@ -61,8 +65,9 @@ function Hero() {
                 bounce={0.7}
                 shadow={0.5}
                 tint
-                clickBurst
-                interactive
+                hoverScatter={enableTextScatter}
+                clickBurst={enableTextScatter}
+                interactive={enableTextScatter}
                 colors={["#F06432", "#FF8A5C", "#D95324"]}
               />
             </span>
@@ -77,8 +82,9 @@ function Hero() {
                 bounce={0.7}
                 shadow={0.5}
                 tint
-                clickBurst
-                interactive
+                hoverScatter={enableTextScatter}
+                clickBurst={enableTextScatter}
+                interactive={enableTextScatter}
                 colors={["#F06432", "#FF8A5C", "#D95324"]}
               />
             </span>

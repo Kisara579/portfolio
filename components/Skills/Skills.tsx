@@ -133,7 +133,7 @@ function Skills() {
                   {category.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="text-xs px-2.5 py-0.5 rounded-full bg-minimal-accent-light text-minimal-accent-ink border border-minimal-accent-soft/60"
+                      className="text-xs px-2.5 py-0.5 rounded-full bg-minimal-accent-light text-minimal-accent-ink border border-minimal-accent-soft/60 dark:bg-minimal-tint dark:text-minimal-text-secondary dark:border-minimal-border"
                     >
                       {tool}
                     </span>

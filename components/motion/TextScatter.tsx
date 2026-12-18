@@ -24,6 +24,7 @@ export type TextScatterProps = {
   scale?: number;
   shadow?: number;
   tint?: boolean;
+  hoverScatter?: boolean;
   clickBurst?: boolean;
   interactive?: boolean;
   colors?: string[];
@@ -54,6 +55,7 @@ export default function TextScatter({
   scale = 1.0,
   shadow = 0.5,
   tint = true,
+  hoverScatter = true,
   clickBurst = true,
   interactive = true,
   colors = ["#F06432", "#C84D20", "#A83B16"],
@@ -116,6 +118,25 @@ export default function TextScatter({
       }
     }
   }, [colors, scale, shadow, tint, velocity]);
+
+  useEffect(() => {
+    if (interactive && !reducedMotion) return;
+    if (animRef.current) {
+      window.cancelAnimationFrame(animRef.current);
+      animRef.current = 0;
+    }
+    lastPointerRef.current = null;
+    statesRef.current = graphemes.map(() => ({
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      rot: 0,
+      vrot: 0,
+      restUntil: 0,
+    }));
+    applyTransforms();
+  }, [applyTransforms, graphemes, interactive, reducedMotion]);
 
   const startLoop = useCallback(() => {
     if (animRef.current || reducedMotion || !interactive) return;
@@ -202,7 +223,12 @@ export default function TextScatter({
   }, []);
 
   const impulseFromPoint = useCallback(
-    (clientX: number, clientY: number, multiplier: number, burstAll: boolean) => {
+    (
+      clientX: number,
+      clientY: number,
+      multiplier: number,
+      burstAll: boolean,
+    ) => {
       if (reducedMotion || !interactive) return;
       const now = performance.now();
       const states = statesRef.current;
@@ -224,9 +250,7 @@ export default function TextScatter({
 
         const falloff = 1 - dist / effectiveRadius;
         const angle =
-          dist > 1
-            ? Math.atan2(dy, dx)
-            : (Math.random() - 0.5) * Math.PI * 2;
+          dist > 1 ? Math.atan2(dy, dx) : (Math.random() - 0.5) * Math.PI * 2;
         const jitter = (Math.random() - 0.5) * 0.45;
         // Scale by drag constant (~2.52) so `velocity` maps cleanly to pixel flight distance
         const speed = velocity * 2.2 * multiplier * (0.45 + falloff * 0.8);
@@ -245,13 +269,24 @@ export default function TextScatter({
 
       startLoop();
     },
-    [graphemes, interactive, radius, reducedMotion, returnAfter, rotation, startLoop, velocity],
+    [
+      graphemes,
+      interactive,
+      radius,
+      reducedMotion,
+      returnAfter,
+      rotation,
+      startLoop,
+      velocity,
+    ],
   );
 
   const handlePointerMove = (e: React.PointerEvent<HTMLSpanElement>) => {
-    if (e.pointerType === "touch") return;
+    if (!hoverScatter || e.pointerType === "touch") return;
     const prev = lastPointerRef.current;
-    const moved = prev ? Math.hypot(e.clientX - prev.x, e.clientY - prev.y) : 14;
+    const moved = prev
+      ? Math.hypot(e.clientX - prev.x, e.clientY - prev.y)
+      : 14;
     if (moved < 6) return;
     lastPointerRef.current = { x: e.clientX, y: e.clientY };
     impulseFromPoint(e.clientX, e.clientY, 0.55, false);
@@ -274,13 +309,19 @@ export default function TextScatter({
       onPointerLeave={handlePointerLeave}
       onClick={handleClick}
       className={`inline-flex flex-wrap select-none ${
-        interactive && !reducedMotion ? "cursor-pointer" : ""
+        interactive && (hoverScatter || clickBurst) && !reducedMotion
+          ? "cursor-pointer"
+          : ""
       } ${className}`}
     >
       <span className="sr-only">{text}</span>
       {graphemes.map((char, idx) =>
         char === " " ? (
-          <span key={`space-${idx}`} aria-hidden="true" className="inline-block w-[0.28em]">
+          <span
+            key={`space-${idx}`}
+            aria-hidden="true"
+            className="inline-block w-[0.28em]"
+          >
             {"\u00A0"}
           </span>
         ) : (

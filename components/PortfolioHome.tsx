@@ -37,7 +37,9 @@ function App() {
       {/* Footer */}
       <footer className="relative z-10 border-t border-minimal-border bg-minimal-bg">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-xs text-minimal-text-muted sm:flex-row sm:px-8">
-          <p>© {new Date().getFullYear()} Kisara Beddawala. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Kisara Beddawala. All rights reserved.
+          </p>
           <a
             href="/#home"
             className="inline-flex items-center gap-1.5 text-minimal-text-secondary hover:text-minimal-accent-ink transition-colors duration-200"

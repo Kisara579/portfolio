@@ -171,12 +171,12 @@ function Navbar() {
         <div className="2xl:hidden flex items-center gap-1">
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e)}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             className="text-minimal-text-secondary hover:text-minimal-accent-ink p-2 rounded-full hover:bg-minimal-accent-light transition-colors duration-200"
           >
-            <FiSun className="w-4 h-4 hidden dark:block" aria-hidden="true" />
-            <FiMoon className="w-4 h-4 block dark:hidden" aria-hidden="true" />
+            <FiSun className="w-4 h-4 hidden dark:block transition-transform duration-300 hover:rotate-45" aria-hidden="true" />
+            <FiMoon className="w-4 h-4 block dark:hidden transition-transform duration-300 hover:-rotate-12" aria-hidden="true" />
           </button>
           <button
             ref={menuTriggerRef}
@@ -235,13 +235,13 @@ function Navbar() {
 
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e)}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             className="p-2 rounded-full text-minimal-text-secondary hover:text-minimal-accent-ink hover:bg-minimal-accent-light/60 transition-colors duration-200"
           >
-            <FiSun className="w-4 h-4 hidden dark:block" aria-hidden="true" />
-            <FiMoon className="w-4 h-4 block dark:hidden" aria-hidden="true" />
+            <FiSun className="w-4 h-4 hidden dark:block transition-transform duration-300 hover:rotate-45" aria-hidden="true" />
+            <FiMoon className="w-4 h-4 block dark:hidden transition-transform duration-300 hover:-rotate-12" aria-hidden="true" />
           </button>
         </div>
       </nav>
